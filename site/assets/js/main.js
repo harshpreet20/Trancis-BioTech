@@ -100,10 +100,13 @@
     const chip = $('[data-chip]');
     const chipNum = $('[data-chip-num]');
     const chipLabel = $('[data-chip-label]');
-    let chipTimer;
+    let chipTimer, chipHide;
     const setChip = (i) => {
       if (!chip) return;
       chip.classList.toggle('is-visible', i > 0);
+      // On phones the chip would sit over body text: announce the chapter, then get out of the way.
+      clearTimeout(chipHide);
+      if (isMobile() && i > 0) chipHide = setTimeout(() => chip.classList.remove('is-visible'), 2600);
       if (chipLabel.textContent === chapters[i].dataset.chapter) return;
       clearTimeout(chipTimer);
       chip.classList.add('is-swapping');
