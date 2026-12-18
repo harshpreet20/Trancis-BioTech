@@ -519,9 +519,17 @@
           <div class="quality__counter" aria-hidden="true">
             <span data-step-current>01</span><i></i><span>04</span>
           </div>
-          <figure class="bezel quality__img">
+          <figure class="bezel hl-card" data-hairline-host="blister" data-reveal>
             <div class="bezel__core">
-              <img src="assets/img/manufacturing.jpg" alt="An operator in a cleanroom suit inside a sterile manufacturing hall" width="1536" height="1024" loading="lazy" />
+              <figcaption class="hl-card__bar">
+                <span class="eyebrow">Dose tracker</span>
+                <output class="hl-card__read" data-hairline-read>rest</output>
+              </figcaption>
+              <div class="hl-card__crop"><div class="hl-card__stage" data-hairline-stage></div></div>
+              <label class="hl-card__control">
+                <span class="eyebrow">Press reach</span>
+                <input type="range" min="0" max="1" step="0.01" value="0.5" data-hairline-intensity />
+              </label>
             </div>
           </figure>
         </div>
@@ -537,6 +545,9 @@
           </li>
           <li class="step bezel" data-step="02">
             <div class="bezel__core">
+              <figure class="step__img">
+                <img src="assets/img/manufacturing.jpg" alt="An operator in a cleanroom suit inside a sterile manufacturing hall" width="1536" height="1024" loading="lazy" />
+              </figure>
               <span class="step__num">02</span>
               <h3>Make</h3>
               <p>Sites run on a single global quality management system, so a tablet made in one plant meets the same specification as any other.</p>
@@ -763,5 +774,8 @@
   </footer>
 
   <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/hairline/kernel.js" defer></script>
+  <script src="assets/js/hairline/host.js" defer></script>
+  <script type="module" src="assets/js/hairline/blister.js"></script>
 </body>
 </html>

@@ -3,8 +3,9 @@
 A corporate pharma homepage that follows the information architecture of sunpharma.com: About, Products, Innovation, Quality, Responsibility, Investors, Media, Careers, a worldwide market picker, and adverse-event reporting. It is rebuilt as a scroll-driven storyboard with Trancis branding. A Remotion film tells the same story in the same chapter order.
 
 ```
-site/   Static website (HTML, CSS and vanilla JS, no build step)
-film/   Remotion project: "TrancisStoryboard", 1920x1080, 30 fps, 27.3 s
+site/      Static website (HTML, CSS and vanilla JS, no build step)
+film/      Remotion project: "TrancisStoryboard", 1920x1080, 30 fps, 27.3 s
+hairline/  Source and standalone page of the Blister figure (hairline-create skill)
 ```
 
 ## Run the site
@@ -41,12 +42,21 @@ The scenes follow the Remotion Studio interactivity rules. Every animated elemen
 | 03 | Portfolio | Section pins while 8 therapy-area cards scroll sideways | Card track pan |
 | 03.1 | Product finder | Live search with match highlighting, therapy-area segmented control (arrow keys), market toggles, sticky spec sheet, empty state, "/" to focus | (site only) |
 | 04 | Science | Pipeline bars by phase; platform list | Bars grow, image push-in |
-| 05 | Quality | Sticky split: Source, Make, Test, Deliver steps activate in turn | Steps cascade over the plant |
+| 05 | Quality | Sticky split: Source, Make, Test, Deliver steps activate in turn; Blister hairline figure as a live dose tracker | Steps cascade over the plant |
 | 06 | Footprint | Rotating dotted globe with supply arcs; hovering a region turns the globe to it | Globe with arcs drawing out |
 | 07 | Responsibility | Community photo, net-zero ring, EHS, report download | (outro) |
 | 08 | Connect | Investors, media, careers ticker, adverse-event reporting | Brand mark and wordmark |
 
 A storyboard rail (desktop) and a floating chapter chip (all sizes) show which scene the reader is in.
+
+## Hairline figure: Blister
+
+`hairline/blister.js` is a bespoke figure made with the `hairline-create` skill from [lucasmarkes/hairline](https://github.com/lucasmarkes/hairline) (MIT). It shows a foil blister card of ten capsule tablets with doses 01 and 02 already taken. The domes near the pointer press in, falling off with distance, and the dose under the pointer takes the bright edge and its day dot. The read-out shows `dose 07`, or `rest`. The slider is the press reach.
+
+- `hairline/hairline-blister.html` is the skill's self-contained page, with the intensity slider, theme switch and play button.
+- On the site, `site/assets/js/hairline/` holds the kernel and the figure, both copied unchanged, plus `host.js`. The host mounts the figure with the bench's contract and plays its tour once the card is on screen. A real pointer takes over the moment it arrives.
+- Colours come from `--hairline-*` custom properties on `.hl-card` in `main.css`, so the kernel and the figure stay untouched.
+- To change the figure, edit `hairline/blister.js`, re-run the skill's `look.mjs`, then copy the file over `site/assets/js/hairline/blister.js`.
 
 ## Engineering notes
 
