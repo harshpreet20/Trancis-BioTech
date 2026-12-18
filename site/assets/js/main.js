@@ -226,7 +226,8 @@
     if (!sec || !track) return;
     let distance = 0;
     const layout = () => {
-      const pinned = !reduceMotion && !isMobile();
+      // Pin only where a full-height scene fits: not on phones, not in short landscape viewports.
+      const pinned = !reduceMotion && !isMobile() && innerHeight >= 620;
       sec.classList.toggle('is-static', !pinned);
       if (!pinned) { sec.style.height = ''; track.style.transform = ''; distance = 0; return; }
       distance = Math.max(0, track.scrollWidth - innerWidth);
@@ -673,7 +674,11 @@
         tag.className = 'finder__tag';
         tag.textContent = p.area;
         btn.append(idx, mol, tag);
-        btn.addEventListener('click', () => show(p));
+        btn.addEventListener('click', () => {
+          show(p);
+          // Single-column layouts put the detail card below the whole list: bring it into view.
+          if (matchMedia('(max-width: 900px)').matches) detail.scrollIntoView({ block: 'nearest', behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
         li.append(btn);
         return li;
       }));

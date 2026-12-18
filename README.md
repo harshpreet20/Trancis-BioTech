@@ -75,6 +75,12 @@ A storyboard rail (desktop) and a floating chapter chip (all sizes) show which s
 - **Performance:** one passive scroll listener feeds one rAF loop. Each scroll-driven module runs only while an IntersectionObserver reports its section on screen. Reveals, counters and step states use IntersectionObserver alone. Canvases pause when off screen or when the tab is hidden. Animations use only `transform`, `opacity` and `filter`. Bars and rings use `scale` and `stroke-dashoffset`, never width.
 - **Accessibility:** skip link, `prefers-reduced-motion` support (no preloader, no pinning, static reveals), keyboard-reachable region list, Escape closes the menu, focus-visible styles.
 - **Graceful degradation:** content is fully visible without JS (`no-js` class). Below 768px, pinning turns into native horizontal scroll with snap.
+- **Responsive:** tested at 320 to 1920px wide, in portrait and landscape.
+  - Layout bands: phone below 768px, tablet up to 1100px, laptop, wide desktop, plus separate rules for very small phones and short landscape screens.
+  - No section may widen the layout viewport. `html { overflow-x: clip }` is a safety net behind that, not the fix.
+  - Portfolio pinning needs at least 620px of height. Below that, the cards scroll sideways natively.
+  - The sticky Quality column drops its step counter on screens shorter than 820px, so it always fits.
+  - On touch screens, buttons and links are at least 44px tall, and hover-only motion is limited to devices with a real hover.
 - **SEO:** a single H1, ordered H2 and H3 headings, meta description, canonical, Open Graph, and Organization JSON-LD with a pharmacovigilance contact point. Images have dimensions and lazy loading, and the hero image is preloaded.
 
 ## Before launch
