@@ -16,6 +16,26 @@ cd site && python3 -m http.server 4173
 
 Open http://localhost:4173. You can deploy the folder to any static host as it is.
 
+## Deploy on Vercel
+
+No build step. In the Vercel dashboard, choose Add New, then Project, and import `harshpreet20/Trancis-BioTech` with these settings:
+
+| Setting | Value |
+| --- | --- |
+| Framework Preset | Other |
+| Root Directory | `site` |
+| Build / Install / Output commands | leave empty |
+| Production Branch | `claude/lucid-dirac-tn9hgo` until this branch is merged into `main` |
+
+`site/vercel.json` sets:
+
+- Clean URLs.
+- Security headers: nosniff, referrer policy, frame options, permissions policy and HSTS.
+- Cache rules. Assets are not fingerprinted, so browsers cache CSS and JS for 5 minutes and images for 1 day. The Vercel CDN holds them for a year, and every deploy purges it.
+- `X-Robots-Tag: noindex` on every `*.vercel.app` host. The site has placeholder data and AI imagery, so it must not be indexed there. A custom domain does not match the rule, so it becomes indexable once attached, and the canonical already points to `www.trancisbiotech.com`.
+
+The film (`film/`) is outside the Root Directory and is never deployed.
+
 ## Run the film
 
 ```bash
