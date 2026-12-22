@@ -400,16 +400,10 @@
       dots.push([Math.cos(th) * r, y, Math.sin(th) * r]);
     }
 
-    // Hubs map to the region list order in the HTML
-    const origin = { lat: 17.4, lon: 78.5 };
-    const hubs = [
-      { lat: 40.2, lon: -74.6 },
-      { lat: 52.4, lon: 4.9 },
-      { lat: 17.4, lon: 78.5 },
-      { lat: 25.2, lon: 55.3 },
-      { lat: -23.5, lon: -46.6 },
-      { lat: 1.35, lon: 103.8 },
-    ];
+    // One hub at the centre of India, where the range is sold (MRP in INR). Add hubs (and arcs from origin)
+    // here only when there is a real site or market to show.
+    const origin = { lat: 22.5, lon: 79 };
+    const hubs = [origin];
     const slerpArc = (a, b, steps = 48) => {
       const A = vec(a.lat, a.lon), B = vec(b.lat, b.lon);
       const dot = clamp(A[0] * B[0] + A[1] * B[1] + A[2] * B[2], -1, 1);
@@ -423,7 +417,7 @@
       }
       return out;
     };
-    const arcs = hubs.map((h, i) => (i === 2 ? null : slerpArc(origin, h)));
+    const arcs = hubs.map((h) => (h === origin ? null : slerpArc(origin, h)));
 
     let w = 0, dpr = 1, rotY = -78 * rad, targetY = null, running = false, t = 0, last = 0, active = -1;
     const tilt = -0.32;
@@ -568,27 +562,12 @@
   }
 
   /* ------------------------------------------------------------------
-   * Product finder. SAMPLE DATA for design purposes: replace with the
-   * real catalogue (ideally fetched from a CMS/PIM endpoint).
+   * Product finder. Data: assets/js/catalogue.js, generated from the
+   * product sheet by tools/sheet_to_catalogue.py.
    * ------------------------------------------------------------------ */
-  const CATALOGUE = [
-    { name: 'Adapalene', form: 'Topical gel', str: '0.1%, 0.3%', route: 'Topical', area: 'Dermatology', markets: ['US', 'EU', 'India'] },
-    { name: 'Clobetasol propionate', form: 'Cream, ointment', str: '0.05%', route: 'Topical', area: 'Dermatology', markets: ['US', 'India', 'EM'] },
-    { name: 'Bortezomib', form: 'Powder for injection', str: '3.5 mg vial', route: 'IV, subcutaneous', area: 'Oncology', markets: ['US', 'EU', 'EM'] },
-    { name: 'Imatinib', form: 'Film-coated tablet', str: '100 mg, 400 mg', route: 'Oral', area: 'Oncology', markets: ['EU', 'India', 'EM'] },
-    { name: 'Capecitabine', form: 'Film-coated tablet', str: '150 mg, 500 mg', route: 'Oral', area: 'Oncology', markets: ['US', 'EU', 'India'] },
-    { name: 'Atorvastatin', form: 'Film-coated tablet', str: '10, 20, 40, 80 mg', route: 'Oral', area: 'Cardiometabolic', markets: ['US', 'EU', 'India', 'EM'] },
-    { name: 'Telmisartan', form: 'Tablet', str: '20, 40, 80 mg', route: 'Oral', area: 'Cardiometabolic', markets: ['India', 'EM'] },
-    { name: 'Metformin', form: 'Extended-release tablet', str: '500 mg, 1000 mg', route: 'Oral', area: 'Cardiometabolic', markets: ['US', 'India', 'EM'] },
-    { name: 'Levetiracetam', form: 'Tablet, oral solution', str: '250 to 1000 mg; 100 mg/mL', route: 'Oral', area: 'Neuroscience', markets: ['US', 'EU', 'India'] },
-    { name: 'Escitalopram', form: 'Film-coated tablet', str: '5, 10, 20 mg', route: 'Oral', area: 'Neuroscience', markets: ['US', 'EU', 'EM'] },
-    { name: 'Progesterone', form: 'Soft capsule', str: '100 mg, 200 mg', route: 'Oral, vaginal', area: "Women's health", markets: ['EU', 'India', 'EM'] },
-    { name: 'Latanoprost', form: 'Eye drops, preservative-free', str: '0.005%', route: 'Ophthalmic', area: 'Ophthalmology', markets: ['US', 'EU'] },
-    { name: 'Timolol', form: 'Eye drops', str: '0.25%, 0.5%', route: 'Ophthalmic', area: 'Ophthalmology', markets: ['India', 'EM'] },
-    { name: 'Insulin glargine', form: 'Prefilled pen', str: '100 U/mL', route: 'Subcutaneous', area: 'Biosimilars', markets: ['EU', 'India', 'EM'] },
-    { name: 'Trastuzumab', form: 'Powder for infusion', str: '150 mg, 440 mg vial', route: 'IV', area: 'Biosimilars', markets: ['India', 'EM'] },
-    { name: 'Budesonide / formoterol', form: 'Dry powder inhaler', str: '160/4.5 mcg', route: 'Inhaled', area: 'Respiratory', markets: ['EU', 'India', 'EM'] },
-  ];
+  const CATALOGUE = window.TRANCIS_CATALOGUE || [];
+  const PAGE = 12;
+  const rupees = (n) => `₹${n.toLocaleString('en-IN', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 })}`;
 
   function finder() {
     const list = $('[data-finder-list]');
@@ -597,16 +576,17 @@
     const seg = $('[data-finder-area]');
     const thumb = $('.seg__thumb', seg);
     const areaBtns = $$('button', seg);
-    const marketBtns = $$('[data-finder-market] button');
+    const formBtns = $$('[data-finder-form] button');
     const count = $('[data-finder-count]');
     const empty = $('[data-finder-empty]');
     const reset = $('[data-finder-reset]');
+    const more = $('[data-finder-more]');
     const detail = $('.finder__detail');
     const d = {
       area: $('[data-d-area]'), name: $('[data-d-name]'), form: $('[data-d-form]'),
-      str: $('[data-d-str]'), route: $('[data-d-route]'), markets: $('[data-d-markets]'),
+      comp: $('[data-d-comp]'), pack: $('[data-d-pack]'), mrp: $('[data-d-mrp]'),
     };
-    const state = { q: '', area: 'all', markets: new Set(), selected: null };
+    const state = { q: '', area: 'all', forms: new Set(), selected: null, all: false };
 
     const norm = (t) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
     const highlight = (text, term) => {
@@ -629,19 +609,15 @@
     };
 
     const show = (p) => {
-      state.selected = p.name;
-      $$('.finder__row', list).forEach((r) => r.setAttribute('aria-selected', String(r.dataset.name === p.name)));
+      state.selected = p.id;
+      $$('.finder__row', list).forEach((r) => r.setAttribute('aria-selected', String(r.dataset.id === String(p.id))));
       const fill = () => {
         d.area.textContent = p.area;
         d.name.textContent = p.name;
         d.form.textContent = p.form;
-        d.str.textContent = p.str;
-        d.route.textContent = p.route;
-        d.markets.replaceChildren(...p.markets.map((m) => {
-          const s = document.createElement('span');
-          s.textContent = m === 'EM' ? 'Emerging' : m;
-          return s;
-        }));
+        d.comp.textContent = p.comp;
+        d.pack.textContent = p.pack;
+        d.mrp.textContent = rupees(p.mrp);
       };
       if (reduceMotion) { fill(); return; }
       detail.classList.add('is-swapping');
@@ -652,17 +628,18 @@
       const term = norm(state.q.trim());
       const rows = CATALOGUE.filter((p) =>
         (state.area === 'all' || p.area === state.area) &&
-        [...state.markets].every((m) => p.markets.includes(m)) &&
-        (!term || norm(`${p.name} ${p.form} ${p.area}`).includes(term)));
+        (!state.forms.size || state.forms.has(p.group)) &&
+        (!term || norm(`${p.name} ${p.comp} ${p.form} ${p.area}`).includes(term)));
+      const visible = state.all ? rows : rows.slice(0, PAGE);
 
-      list.replaceChildren(...rows.map((p, i) => {
+      list.replaceChildren(...visible.map((p, i) => {
         const li = document.createElement('li');
         li.style.setProperty('--i', String(Math.min(i, 10)));
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'finder__row';
-        btn.dataset.name = p.name;
-        btn.setAttribute('aria-selected', String(p.name === state.selected));
+        btn.dataset.id = String(p.id);
+        btn.setAttribute('aria-selected', String(p.id === state.selected));
         const idx = document.createElement('span');
         idx.className = 'finder__idx';
         idx.textContent = String(i + 1).padStart(2, '0');
@@ -671,11 +648,11 @@
         const b = document.createElement('b');
         b.append(highlight(p.name, term));
         const f = document.createElement('span');
-        f.append(highlight(p.form, term));
+        f.append(highlight(p.comp, term));
         mol.append(b, f);
         const tag = document.createElement('span');
         tag.className = 'finder__tag';
-        tag.textContent = p.area;
+        tag.textContent = p.form;
         btn.append(idx, mol, tag);
         btn.addEventListener('click', () => {
           show(p);
@@ -686,19 +663,22 @@
         return li;
       }));
 
-      count.textContent = `${rows.length} ${rows.length === 1 ? 'result' : 'results'}`;
+      count.textContent = `${rows.length} ${rows.length === 1 ? 'product' : 'products'}`;
       empty.hidden = rows.length > 0;
-      reset.hidden = !(state.q || state.area !== 'all' || state.markets.size);
-      if (rows.length && !rows.some((p) => p.name === state.selected)) show(rows[0]);
+      more.hidden = rows.length <= visible.length;
+      more.textContent = `Show all ${rows.length}`;
+      reset.hidden = !(state.q || state.area !== 'all' || state.forms.size);
+      if (rows.length && !rows.some((p) => p.id === state.selected)) show(rows[0]);
     };
+    const update = () => { state.all = false; render(); };
 
     let qTimer;
-    q.addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = q.value; render(); }, 120); });
+    q.addEventListener('input', () => { clearTimeout(qTimer); qTimer = setTimeout(() => { state.q = q.value; update(); }, 120); });
     areaBtns.forEach((b) => b.addEventListener('click', () => {
       areaBtns.forEach((x) => x.setAttribute('aria-checked', String(x === b)));
       state.area = b.dataset.value;
       moveThumb();
-      render();
+      update();
     }));
     // Arrow keys move between radio options, per the ARIA radiogroup pattern
     seg.addEventListener('keydown', (e) => {
@@ -708,17 +688,24 @@
       const next = areaBtns[(i + (e.key === 'ArrowRight' ? 1 : -1) + areaBtns.length) % areaBtns.length];
       next.click(); next.focus();
     });
-    marketBtns.forEach((b) => b.addEventListener('click', () => {
+    // Dosage forms combine with OR: "Tablet" + "Capsule" shows both.
+    formBtns.forEach((b) => b.addEventListener('click', () => {
       const on = b.getAttribute('aria-pressed') !== 'true';
       b.setAttribute('aria-pressed', String(on));
-      if (on) state.markets.add(b.dataset.value); else state.markets.delete(b.dataset.value);
-      render();
+      if (on) state.forms.add(b.dataset.value); else state.forms.delete(b.dataset.value);
+      update();
     }));
+    more.addEventListener('click', () => {
+      state.all = true;
+      const focusAt = PAGE;
+      render();
+      $$('.finder__row', list)[focusAt]?.focus();
+    });
     reset.addEventListener('click', () => {
-      q.value = ''; state.q = ''; state.area = 'all'; state.markets.clear();
+      q.value = ''; state.q = ''; state.area = 'all'; state.forms.clear();
       areaBtns.forEach((x) => x.setAttribute('aria-checked', String(x.dataset.value === 'all')));
-      marketBtns.forEach((x) => x.setAttribute('aria-pressed', 'false'));
-      moveThumb(); render(); q.focus();
+      formBtns.forEach((x) => x.setAttribute('aria-pressed', 'false'));
+      moveThumb(); update(); q.focus();
     });
     // "/" focuses search unless the user is typing elsewhere
     addEventListener('keydown', (e) => {

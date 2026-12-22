@@ -1,0 +1,194 @@
+#!/usr/bin/env python3
+"""Build site/assets/js/catalogue.js from the TRANCIS BIOTECH product sheet.
+
+Usage:
+    python3 tools/sheet_to_catalogue.py <sheet.csv> [--trim data/products-sheet.csv]
+
+<sheet.csv> is the Google Sheet exported as CSV (File > Download > CSV).
+Layout: a header row, then section rows (INJECTABLE, T A B L E T S,
+CAPSULES, ...) each followed by product rows: S. N., PRODUCT NAME,
+COMPOSITION, PACK SIZE, M.R.P and further columns.
+
+Only the first five columns are read. The marketplace columns are internal
+and never reach the site. --trim writes a copy with those five columns only,
+which is the copy the repository keeps.
+
+Every product needs a reviewed entry in PRODUCTS: display name, dosage form,
+therapy area and the composition as published. The entry also stores a
+fingerprint of the sheet's composition cell. If the sheet cell changes, or a
+new row appears, the build stops until someone reviews the entry. Pack size
+and MRP are taken from the sheet as they are, with formatting only.
+
+QUERIES lists open questions about numbers in the sheet. They are printed on
+every build and never applied: the sheet stays the source of truth.
+"""
+import csv
+import hashlib
+import json
+import re
+import statistics
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / 'site' / 'assets' / 'js' / 'catalogue.js'
+
+# Sheet section label (spaces and commas removed) -> (group key, default form)
+SECTIONS = {
+    'INJECTABLE': ('injection', 'Injection'),
+    'TABLETS': ('tablet', 'Tablet'),
+    'CAPSULES': ('capsule', 'Capsule'),
+    'TOOTHPASTEDRYSYRUP&POWDERS': ('topical', 'Topical'),
+    'LIQUIDS': ('liquid', 'Syrup'),
+}
+
+AREAS = [
+    'Gastro care', 'Pain relief', 'Anti-infectives', 'Respiratory',
+    'Nutrition', 'Liver & herbal', 'Skin & dental', "Women's health",
+]
+
+# key: sheet PRODUCT NAME, spaces removed, upper case
+# value: (fingerprint of sheet composition, display name, form or None for
+#         the section default, therapy area, composition as published)
+PRODUCTS = {
+    'PANCIS40MG': ('20c73bbf', 'Pancis 40 Injection', None, 'Gastro care', 'Pantoprazole 40 mg'),
+    'ZESTY': ('5b843cac', 'Zesty', None, 'Nutrition', 'Methylcobalamin 500 mcg'),
+    'TRANS-D': ('e2f40905', 'Trans-D', None, 'Nutrition', 'Cholecalciferol 600,000 IU'),
+    'CISCO-SP': ('6e796d11', 'Cisco-SP', None, 'Pain relief', 'Aceclofenac 100 mg + Paracetamol 325 mg + Serratiopeptidase 15 mg'),
+    'CISCAL': ('886a7950', 'Ciscal', None, 'Nutrition', 'Calcium carbonate 1250 mg (elemental calcium 500 mg) + Vitamin D3 IP 250 IU + Magnesium 100 mg + Zinc 4 mg'),
+    'KITO-DT': ('64cc39af', 'Kito-DT', 'Dispersible tablet', 'Pain relief', 'Ketorolac tromethamine 10 mg'),
+    'CITRICOLDADV': ('b2c3328f', 'Citri Cold Adv', None, 'Respiratory', 'Paracetamol 500 mg + Phenylephrine 5 mg + Diphenhydramine 25 mg + Caffeine 30 mg'),
+    'MEFCISTAB': ('9ea40727', 'Mefcis', None, 'Pain relief', 'Drotaverine HCl 80 mg + Mefenamic acid 250 mg'),
+    'MOTE-LC': ('8fe88e76', 'Mote-LC', None, 'Respiratory', 'Montelukast 10 mg + Levocetirizine 5 mg'),
+    'CISCLAV-625LB': ('a0b1a7ad', 'Cisclav 625 LB', None, 'Anti-infectives', 'Amoxycillin 500 mg + Clavulanic acid 125 mg + Lactic acid bacillus'),
+    'CVC-200LB': ('3c98a290', 'CVC-200 LB', None, 'Anti-infectives', 'Cefixime 200 mg'),
+    'CVC-OLB': ('1fb8f1b1', 'CVC-O LB', None, 'Anti-infectives', 'Cefixime 200 mg + Ofloxacin 200 mg'),
+    'GULIWER': ('cf5caa36', 'Guliwer', None, 'Liver & herbal', 'Carica papaya leaf extract + Tinospora cordifolia'),
+    'PANCIS40': ('30453324', 'Pancis 40', None, 'Gastro care', 'Pantoprazole 40 mg'),
+    'ZIN': ('bc18ddc6', 'Zin', None, 'Respiratory', 'Levocetirizine 5 mg'),
+    'OFCISOZ': ('8dbb78a9', 'Ofcis OZ', None, 'Anti-infectives', 'Ofloxacin 200 mg + Ornidazole 500 mg'),
+    'FEROCISXT': ('32e4c1ea', 'Ferocis XT', None, 'Nutrition', 'Ferrous ascorbate 100 mg + Folic acid 5 mg + Adenosylcobalamin 200 mcg + Zinc 7.5 mg'),
+    'BANGZ': ('4e0493b7', 'Bang Z', None, 'Nutrition', 'Methylcobalamin 1500 mcg + Alpha lipoic acid 100 mcg + Vitamin B1 10 mg + Vitamin B6 3 mg + Folic acid 1.5 mg + Zinc 4 mg'),
+    'CISCLOX-LB': ('e81398d8', 'Cisclox-LB', None, 'Anti-infectives', 'Amoxycillin trihydrate 250 mg + Dicloxacillin sodium 250 mg'),
+    'HEYDAYTAB': ('e670d265', 'Heyday', 'Tablet', 'Nutrition', 'Lycopene 5000 mcg + Methylcobalamin 500 mcg + Vitamin A 2500 IU + Vitamin C 50 mg + Vitamin E 20 mg + Zinc sulphate 27.45 mg + Selenium dioxide 70 mcg'),
+    'HEYDAYFORTETAB': ('f7a1841b', 'Heyday Forte', 'Tablet', 'Nutrition', 'Coenzyme Q10 100 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids'),
+    'GUT2+': ('0c830649', 'Gut 2+', None, 'Gastro care', 'Prebiotic and probiotic'),
+    'HEYDAYGOLD': ('52cf5399', 'Heyday Gold', None, 'Nutrition', 'Coenzyme Q10 50 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids'),
+    'PANCISDSR': ('8c261b0e', 'Pancis DSR', None, 'Gastro care', 'Pantoprazole 40 mg + Domperidone 30 mg'),
+    'RECEDDSR': ('a518bc9a', 'Reced DSR', None, 'Gastro care', 'Rabeprazole 20 mg + Domperidone 30 mg'),
+    'DARDENDTUBE': ('afcbda48', 'Dardend', 'Gel', 'Pain relief', 'Diclofenac diethylamine + Menthol + Methyl salicylate + Linseed oil'),
+    'DERMICISTF': ('d8ff0597', 'Dermicis TF', 'Cream', 'Skin & dental', 'Ofloxacin + Tinidazole + Terbinafine + Clobetasol + Dexpanthenol'),
+    'QUCISCREAM': ('e786e102', 'Qucis', 'Cream', 'Skin & dental', 'Ketoconazole 2% + Iodochlorhydroxyquinoline 1% + Tolnaftate 1% + Neomycin 0.1% + Clobetasol 0.5% + Dexpanthenol'),
+    'EMPOWERENGDRINK': ('194b32cd', 'Empower Energy Drink', 'Oral powder', 'Nutrition', 'Carbohydrate 13.5 mg (sugar 10.35 mg), sodium 142.5 mg, potassium 75 mg, magnesium 9 mg, calcium 7.5 mg, chloride 165 mg. Energy 54 kcal per 35 g'),
+    'HEYDYNE': ('0b22796e', 'Heydyne', 'Toothpaste', 'Skin & dental', 'Potassium nitrate 5% + Sodium monofluorophosphate 0.7% + Triclosan'),
+    'PROREDPOWDER': ('46afd51a', 'Prored', 'Oral powder', 'Nutrition', 'Lycopene + Protein 5 mg + Calcium 225 mg + Iron 7.5 mg + Zinc 5 mg + Phosphorus 174 mg + Vitamins'),
+    'IULIVZYME': ('280d632e', 'Iulivzyme', None, 'Liver & herbal', 'Ayurvedic liver tonic'),
+    'TRANSZYME': ('d2ca1b36', 'Transzyme', None, 'Gastro care', 'Fungal diastase with carminatives'),
+    'COFCISSYP': ('d22870fc', 'Cofcis', None, 'Respiratory', 'Dextromethorphan 10 mg + Chlorpheniramine 2 mg + Phenylpropanolamine 5 mg'),
+    'VECOF': ('d22870fc', 'Vecof', None, 'Respiratory', 'Dextromethorphan 10 mg + Chlorpheniramine 2 mg + Phenylpropanolamine 5 mg'),
+    'HEYDAY(SUGARFREE))': ('39764188', 'Heyday Sugar Free', None, 'Nutrition', 'Lycopene 1000 mcg + Methylcobalamin 500 mcg + Vitamin A 2500 IU + Vitamin E 10 IU + Selenium 35 mcg + Zinc 3 mg + Manganese 2 mg + Iodine 100 mcg + Copper 500 mcg + Thiamine 2 mg + Riboflavine 3 mg + Pyridoxine 1.5 mg + Coenzyme Q10 40 mg'),
+    'HEYDAYJUNIOR': ('201684ff', 'Heyday Junior', None, 'Nutrition', 'Vitamin A 800 IU + Vitamin D3 10 IU + Vitamin E 25 IU + Thiamine HCl 0.75 mg + Riboflavin sodium phosphate 0.75 mg + Pyridoxine HCl 0.5 mg + Cyanocobalamin 0.5 mcg + D-panthenol 0.5 mg + Nicotinamide 7.5 mg + L-lysine HCl 50 mg + Potassium iodide 50 mcg + Copper sulphate 100 mcg + Zinc sulphate 22.2 mg'),
+    'LIVGOLDSYP': ('c50deb03', 'Liv Gold', None, 'Liver & herbal', 'Silymarin extract + L-aspartate + Vitamins'),
+    'PAMCISKID': ('b16c6fb2', 'Pamcis Kid', 'Suspension', 'Pain relief', 'Mefenamic acid 100 mg + Paracetamol 250 mg'),
+    'GARGALIN100ML': ('197bc0c9', 'Gargalin', 'Gargle', 'Anti-infectives', 'Povidone-iodine 2%'),
+    'CYCLOAID': ('596f1005', 'Cycloaid', None, "Women's health", 'Uterine tonic'),
+    'EXCOFLS': ('5ca5d658', 'Excof LS', None, 'Respiratory', 'Levosalbutamol 1 mg + Ambroxol HCl 30 mg + Guaiphenesin 50 mg'),
+    'EXCOF': ('0a159d07', 'Excof', None, 'Respiratory', 'Terbutaline sulphate 1.25 mg + Ambroxol 15 mg + Guaiphenesin 50 mg + Menthol 2 mg'),
+}
+
+QUERIES = {
+    'ZESTY': 'Sheet: Methylcobalamin 500 mcg. 2023 flyer: 1500 mcg.',
+    'BANGZ': 'Alpha lipoic acid 100 mcg: should it be 100 mg?',
+    'CISCLOX-LB': 'Composition ends in "NA": is the product still available?',
+    'HEYDAYGOLD': 'Pack size 1x11: should it be 1x10?',
+    'QUCISCREAM': 'Clobetasol 0.5%: the usual topical strength is 0.05%.',
+    'EMPOWERENGDRINK': 'Carbohydrate 13.5 mg, sugar 10.35 mg: should these be grams?',
+    'VECOF': 'Sheet: Phenylpropanolamine 5 mg. 2023 flyer: Phenylephrine 5 mg.',
+    'HEYDAYTAB': 'Composition differs from the 2023 flyer (ginseng, biotin, boswellia, lutein).',
+}
+
+
+def key(name):
+    return re.sub(r'\s+', '', name).upper()
+
+
+def fingerprint(text):
+    return hashlib.sha1(' '.join(text.split()).encode()).hexdigest()[:8]
+
+
+def clean_pack(text):
+    t = ' '.join(text.split()).upper()
+    t = re.sub(r'^(\d+)\s*X\s*(\d+)$', r'\1 x \2', t)
+    t = re.sub(r'^(\d+)\s*(GM|G)$', r'\1 g', t)
+    t = re.sub(r'^(\d+)\s*ML$', r'\1 ml', t)
+    return t.replace('1 UNIT', '1 unit')
+
+
+def main(argv):
+    if len(argv) < 2:
+        print(__doc__)
+        return 2
+    src = Path(argv[1])
+    trim = Path(argv[argv.index('--trim') + 1]) if '--trim' in argv else None
+
+    rows = list(csv.reader(src.open(encoding='utf-8')))
+    products, kept, section, problems = [], [rows[0][:5]], None, []
+    for row in rows[1:]:
+        row = [c.strip() for c in (row + [''] * 5)[:5]]
+        sn, name, comp, pack, mrp = row
+        label = re.sub(r'[\s,]', '', sn).upper()
+        if label in SECTIONS:
+            section = SECTIONS[label]
+            kept.append(row)
+            continue
+        if not sn.isdigit() or not name:
+            continue  # notes and blank rows below the table
+        kept.append(row)
+        k = key(name)
+        entry = PRODUCTS.get(k)
+        if not entry:
+            problems.append(f'new product "{name}" (key {k}, fingerprint {fingerprint(comp)}): add a reviewed entry')
+            continue
+        fp, display, form, area, published = entry
+        if fp != fingerprint(comp):
+            problems.append(f'"{name}" composition changed in the sheet (now {fingerprint(comp)}): review "{comp}"')
+            continue
+        assert area in AREAS, area
+        products.append({
+            'id': int(sn), 'name': display, 'group': section[0], 'form': form or section[1],
+            'comp': published, 'pack': clean_pack(pack), 'mrp': round(float(mrp), 2), 'area': area,
+        })
+
+    gone = set(PRODUCTS) - {key(r[1]) for r in rows[1:] if len(r) > 1 and r[0].strip().isdigit()}
+    problems += [f'"{k}" is no longer in the sheet: remove its entry' for k in sorted(gone)]
+    if problems:
+        print('\n'.join(problems), file=sys.stderr)
+        return 1
+
+    if trim:
+        with trim.open('w', newline='', encoding='utf-8') as f:
+            csv.writer(f).writerows(kept)
+
+    mrps = [p['mrp'] for p in products]
+    stats = {
+        'count': len(products),
+        'groups': {g: sum(p['group'] == g for p in products) for g, _ in SECTIONS.values()},
+        'byArea': {a: sum(p['area'] == a for p in products) for a in AREAS},
+        'mrpMin': min(mrps), 'mrpMax': max(mrps), 'mrpMedian': statistics.median(mrps),
+        'under200': sum(m < 200 for m in mrps),
+    }
+    OUT.write_text(
+        '/* Generated by tools/sheet_to_catalogue.py from the TRANCIS BIOTECH product sheet.\n'
+        '   Do not edit by hand: change the sheet or the script, then rebuild. */\n'
+        f'window.TRANCIS_CATALOGUE = {json.dumps(products, ensure_ascii=False, indent=1)};\n',
+        encoding='utf-8')
+
+    print(json.dumps(stats, indent=1))
+    print(f'Wrote {OUT.relative_to(ROOT)} ({len(products)} products)')
+    for k, q in QUERIES.items():
+        print(f'QUERY {k}: {q}')
+    return 0
+
+
+if __name__ == '__main__':
+    sys.exit(main(sys.argv))

@@ -1,9 +1,11 @@
 # Trancis BioTech: web experience and storyboard film
 
-A corporate pharma homepage that follows the information architecture of sunpharma.com: About, Products, Innovation, Quality, Responsibility, Investors, Media, Careers, a worldwide market picker, and adverse-event reporting. It is rebuilt as a scroll-driven storyboard with Trancis branding. A Remotion film tells the same story in the same chapter order.
+The Trancis BioTech homepage, built as a scroll-driven storyboard. All product content comes from the TRANCIS BIOTECH product sheet: 43 formulations, 8 therapy areas and 5 dosage groups, with composition, pack size and MRP for each. A Remotion film tells the first version of the story (see "Film" under Before launch).
 
 ```
 site/      Static website (HTML, CSS and vanilla JS, no build step)
+data/      products-sheet.csv: the product sheet, first five columns only
+tools/     sheet_to_catalogue.py: builds site/assets/js/catalogue.js from the sheet
 film/      Remotion project: "TrancisStoryboard", 1920x1080, 30 fps, 27.3 s
 hairline/  Source and standalone page of the Blister figure (hairline-create skill)
 ```
@@ -16,6 +18,23 @@ cd site && python3 -m http.server 4173
 
 Open http://localhost:4173. You can deploy the folder to any static host as it is.
 
+## Update the product catalogue
+
+The product finder reads `site/assets/js/catalogue.js`, which is generated from the Google Sheet. Do not edit it by hand.
+
+1. In the sheet, choose File > Download > Comma-separated values.
+2. Run the script on the download. It rewrites `catalogue.js` and the trimmed copy in `data/`:
+
+```bash
+python3 tools/sheet_to_catalogue.py ~/Downloads/TRANCIS\ BIOTECH\ -\ Sheet1.csv --trim data/products-sheet.csv
+```
+
+The script reads only S. N., product name, composition, pack size and MRP. The marketplace columns are internal and never reach the site or the repo.
+
+Each product has a reviewed entry in `PRODUCTS` inside the script: display name, dosage form, therapy area and the composition as published (spelling corrected, numbers unchanged). The entry stores a fingerprint of the sheet's composition cell. If a composition changes, or a new product row appears, the build stops and names the row, so nothing unreviewed reaches the site. Pack size and MRP flow straight through.
+
+Counts in `index.html` (43 products, the per-area and per-form counts, MRP bands, median MRP) are written into the page by hand. The script prints them on every run: if they change, update the page to match.
+
 ## Deploy on Vercel
 
 The Vercel project `trancis-biotech` (HotBot Studios team) is connected to this repo. Every push to the production branch deploys automatically.
@@ -26,7 +45,7 @@ All settings live in the root `vercel.json`, not the dashboard, so the repo alon
 - Clean URLs.
 - Security headers: nosniff, referrer policy, frame options, permissions policy and HSTS.
 - Cache rules. Assets are not fingerprinted, so browsers cache CSS and JS for 5 minutes and images for 1 day. The Vercel CDN holds them for a year, and every deploy purges it.
-- `X-Robots-Tag: noindex` on every `*.vercel.app` host. The site has placeholder data and AI imagery, so it must not be indexed there. A custom domain does not match the rule, so it becomes indexable once attached, and the canonical already points to `www.trancisbiotech.com`.
+- `X-Robots-Tag: noindex` on every `*.vercel.app` host. Preview hosts must not compete with the real domain in search. A custom domain does not match the rule, so it becomes indexable once attached, and the canonical already points to `www.trancisbiotech.com`.
 
 ## Run the film
 
@@ -46,18 +65,18 @@ The scenes follow the Remotion Studio interactivity rules. Every animated elemen
 
 ## Storyboard (shared by site and film)
 
-| # | Chapter | Site treatment | Film scene |
-|---|---------|----------------|------------|
-| 00 | Prologue | Preloader, masked headline, live DNA helix canvas (reacts to the pointer), hairline crosshair with a coordinate readout, parallax photo card, therapy-area marquee | Helix and headline reveal |
-| 01 | Who we are | Statement lights up word by word as you scroll; vision and values cards | Line-by-line statement and photo |
-| 02 | Scale | Bento grid with count-up stats and an R&D meter | Count-up stat cards |
-| 03 | Portfolio | Section pins while 8 therapy-area cards scroll sideways | Card track pan |
-| 03.1 | Product finder | Live search with match highlighting, therapy-area segmented control (arrow keys), market toggles, sticky spec sheet, empty state, "/" to focus | (site only) |
-| 04 | Science | Pipeline bars by phase; platform list | Bars grow, image push-in |
-| 05 | Quality | Sticky split: Source, Make, Test, Deliver steps activate in turn; Blister hairline figure as a live dose tracker | Steps cascade over the plant |
-| 06 | Footprint | Rotating dotted globe with supply arcs; hovering a region turns the globe to it | Globe with arcs drawing out |
-| 07 | Responsibility | Community photo, net-zero ring, EHS, report download | (outro) |
-| 08 | Connect | Investors, media, careers ticker, adverse-event reporting | Brand mark and wordmark |
+| # | Chapter | Site treatment | Data source |
+|---|---------|----------------|-------------|
+| 00 | Prologue | Preloader, masked headline, live DNA helix canvas (reacts to the pointer), hairline crosshair with a coordinate readout, parallax photo card, therapy-area marquee | Sheet: product and area counts |
+| 01 | Who we are | Statement lights up word by word as you scroll; vision and values cards | Copy |
+| 02 | The range | Bento grid with count-up stats and a meter | Sheet: 43 products, 8 areas, 5 dosage groups, 35 under ₹200, 12 nutrition |
+| 03 | Therapy areas | Section pins while 8 therapy-area cards scroll sideways | Sheet: products per area, brand names |
+| 03.1 | Product finder | Search by brand or molecule with highlighting, therapy-area segmented control (arrow keys), dosage-form toggles (OR), sticky spec sheet with composition, pack and MRP, "Show all", "/" to focus | `catalogue.js` |
+| 04 | Formulations | Bars by dosage group; four formulation themes | Sheet: products per section |
+| 05 | Quality | Sticky split: Source, Make, Test, Deliver steps activate in turn; Blister hairline figure as a live dose tracker | Copy (to confirm, see below) |
+| 06 | Pricing | MRP bands; dotted globe marking India | Sheet: MRP |
+| 07 | Responsible use | Safe-use message, nutrition ring, side-effect reporting | Sheet: nutrition share |
+| 08 | Contact | Orders and distribution, audience cards, careers card with a brand ticker | 2023 product flyer: phone numbers |
 
 A storyboard rail (desktop) and a floating chapter chip (all sizes) show which scene the reader is in.
 
@@ -81,13 +100,24 @@ A storyboard rail (desktop) and a floating chapter chip (all sizes) show which s
   - Portfolio pinning needs at least 620px of height. Below that, the cards scroll sideways natively.
   - The sticky Quality column drops its step counter on screens shorter than 820px, so it always fits.
   - On touch screens, buttons and links are at least 44px tall, and hover-only motion is limited to devices with a real hover.
-- **SEO:** a single H1, ordered H2 and H3 headings, meta description, canonical, Open Graph, and Organization JSON-LD with a pharmacovigilance contact point. Images have dimensions and lazy loading, and the hero image is preloaded.
+- **SEO:** a single H1, ordered H2 and H3 headings, meta description, canonical, Open Graph, and Organization JSON-LD with sales phone contact points and `areaServed: IN`. The product list renders client-side; Google renders it, but per-product pages (one URL per brand, server-rendered) are the next step for ranking on brand and molecule searches. Images have dimensions and lazy loading, and the hero image is preloaded.
 
 ## Before launch
 
-1. **Sample catalogue.** The product finder runs on a 16-item sample array (`CATALOGUE` in `site/assets/js/main.js`). Replace it with the real catalogue, ideally fetched from your PIM or CMS, so registrations stay in sync per market.
-2. **Placeholder figures.** Every number marked `data-placeholder` in `site/index.html` is illustrative, and so are the stats in `film/src/scenes/Scale.tsx`: markets, molecules, sites, R&D %, scientists, pipeline counts, site counts, the net-zero year and the renewables share. Replace them with audited figures. Publishing unverified numbers on a listed pharma site is a disclosure risk.
-3. **Domain.** Canonical, OG and JSON-LD URLs assume `www.trancisbiotech.com`.
-4. **Links.** Nav and footer links point to section anchors. Wire them to real pages (product finder, investor pages, careers portal, adverse-event form).
-5. **Imagery.** The photos in `site/assets/img` are AI-generated stand-ins. Replace them with commissioned photography of your own sites and people before launch.
-6. **Fonts.** The site loads Plus Jakarta Sans, Instrument Serif and JetBrains Mono from Google Fonts. Self-host them if your privacy policy or CSP requires it.
+1. **Sheet queries.** These sheet values look wrong or conflict with the 2023 flyer. The site shows the sheet value until the sheet is corrected. The build prints the same list.
+   - Zesty: methylcobalamin 500 mcg in the sheet, 1500 mcg on the flyer.
+   - Bang Z: alpha lipoic acid 100 mcg. Should it be 100 mg?
+   - Cisclox-LB: the composition cell ends in "NA". Is the product still available?
+   - Heyday Gold: pack size 1x11. Should it be 1x10?
+   - Qucis: clobetasol 0.5%. The usual topical strength is 0.05%.
+   - Empower Energy Drink: carbohydrate 13.5 mg and sugar 10.35 mg. Should these be grams?
+   - Vecof: phenylpropanolamine 5 mg in the sheet, phenylephrine 5 mg on the flyer.
+   - Heyday tablet: the composition differs from the flyer (ginseng, biotin, boswellia and lutein on the flyer).
+2. **Regulatory review.** The finder publishes composition and MRP for prescription medicines, with a note that they are for use under a registered medical practitioner. Have this checked against the Drugs and Magic Remedies Act and UCPMP 2024 before the domain goes live.
+3. **Quality copy.** The Quality chapter states batch testing, QA release and manufacture under Schedule M GMP at licensed facilities. Confirm these with the manufacturing partner, or edit them.
+4. **Phone numbers.** +91 70116 78839 and +91 93126 84466 come from the 2023 flyer. Confirm that they are current and that they may be used for side-effect reports.
+5. **Imagery.** The Drive folder holds two CorelDraw files and no photos. The smaller file is the product flyer. The larger one (`TRANCIS BIOTECH FINAL 2023.cdr`, 37 MB) is over the Drive connector's 10 MB limit. The photos in `site/assets/img` are still AI-generated stand-ins. Replace them with real pack shots (JPG or PNG, at least 1600 px wide).
+6. **Domain.** Canonical, OG and JSON-LD URLs assume `www.trancisbiotech.com`.
+7. **Legal pages.** Privacy and Disclaimer link to the footer. Write them before launch.
+8. **Film.** `film/` still has the first draft's content (global footprint, oncology and biosimilars, placeholder stats). Re-cut it from the current site before rendering.
+9. **Fonts.** The site loads Plus Jakarta Sans, Instrument Serif and JetBrains Mono from Google Fonts. Self-host them if your privacy policy or CSP requires it.
