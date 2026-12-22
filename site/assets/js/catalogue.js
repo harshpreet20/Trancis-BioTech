@@ -194,7 +194,7 @@ window.TRANCIS_CATALOGUE = [
  {
   "id": 20,
   "name": "Heyday",
-  "group": "capsule",
+  "group": "tablet",
   "form": "Tablet",
   "comp": "Lycopene 5000 mcg + Methylcobalamin 500 mcg + Vitamin A 2500 IU + Vitamin C 50 mg + Vitamin E 20 mg + Zinc sulphate 27.45 mg + Selenium dioxide 70 mcg",
   "pack": "10 x 10",
@@ -204,7 +204,7 @@ window.TRANCIS_CATALOGUE = [
  {
   "id": 21,
   "name": "Heyday Forte",
-  "group": "capsule",
+  "group": "tablet",
   "form": "Tablet",
   "comp": "Coenzyme Q10 100 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids",
   "pack": "1 x 10",

@@ -72,7 +72,7 @@ The scenes follow the Remotion Studio interactivity rules. Every animated elemen
 | 02 | The range | Bento grid with count-up stats and a meter | Sheet: 43 products, 8 areas, 5 dosage groups, 35 under ₹200, 12 nutrition |
 | 03 | Therapy areas | Section pins while 8 therapy-area cards scroll sideways | Sheet: products per area, brand names |
 | 03.1 | Product finder | Search by brand or molecule with highlighting, therapy-area segmented control (arrow keys), dosage-form toggles (OR), sticky spec sheet with composition, pack and MRP, "Show all", "/" to focus | `catalogue.js` |
-| 04 | Formulations | Bars by dosage group; four formulation themes | Sheet: products per section |
+| 04 | Formulations | Bars by dosage group; four formulation themes | Sheet: products per dosage form |
 | 05 | Quality | Sticky split: Source, Make, Test, Deliver steps activate in turn; Blister hairline figure as a live dose tracker | Copy (to confirm, see below) |
 | 06 | Pricing | MRP bands; dotted globe marking India | Sheet: MRP |
 | 07 | Responsible use | Safe-use message, nutrition ring, side-effect reporting | Sheet: nutrition share |

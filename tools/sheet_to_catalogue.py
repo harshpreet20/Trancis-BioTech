@@ -154,8 +154,11 @@ def main(argv):
             problems.append(f'"{name}" composition changed in the sheet (now {fingerprint(comp)}): review "{comp}"')
             continue
         assert area in AREAS, area
+        # The sheet lists Heyday and Heyday Forte tablets under CAPSULES: the
+        # dosage form decides the filter group, not the sheet section.
+        group = 'tablet' if form and 'tablet' in form.lower() else section[0]
         products.append({
-            'id': int(sn), 'name': display, 'group': section[0], 'form': form or section[1],
+            'id': int(sn), 'name': display, 'group': group, 'form': form or section[1],
             'comp': published, 'pack': clean_pack(pack), 'mrp': round(float(mrp), 2), 'area': area,
         })
 
