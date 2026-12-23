@@ -70,7 +70,7 @@ PRODUCTS = {
     'FEROCISXT': ('32e4c1ea', 'Ferocis XT', None, 'Nutrition', 'Ferrous ascorbate 100 mg + Folic acid 5 mg + Adenosylcobalamin 200 mcg + Zinc 7.5 mg'),
     'BANGZ': ('4e0493b7', 'Bang Z', None, 'Nutrition', 'Methylcobalamin 1500 mcg + Alpha lipoic acid 100 mg + Vitamin B1 10 mg + Vitamin B6 3 mg + Folic acid 1.5 mg + Zinc 4 mg'),
     'CISCLOX-LB': ('e81398d8', 'Cisclox-LB', None, 'Anti-infectives', 'Amoxycillin trihydrate 250 mg + Dicloxacillin sodium 250 mg'),
-    'HEYDAYTAB': ('e670d265', 'Heyday', 'Tablet', 'Nutrition', 'Lycopene 5000 mcg + Methylcobalamin 500 mcg + Vitamin A 2500 IU + Vitamin C 50 mg + Vitamin E 20 mg + Zinc sulphate 27.45 mg + Selenium dioxide 70 mcg'),
+    'HEYDAYTAB': ('e670d265', 'Heyday', 'Tablet', 'Nutrition', 'Lycopene 5000 mcg + Ginseng 45 mg + Hyaluronic acid 5 mg + Biotin 25 mcg + Boswellia 250 mg + Lutein 250 mcg + Multivitamins and multiminerals'),
     'HEYDAYFORTETAB': ('f7a1841b', 'Heyday Forte', 'Tablet', 'Nutrition', 'Coenzyme Q10 100 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids'),
     'GUT2+': ('0c830649', 'Gut 2+', None, 'Gastro care', 'Prebiotic and probiotic'),
     'HEYDAYGOLD': ('52cf5399', 'Heyday Gold', None, 'Nutrition', 'Coenzyme Q10 50 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids'),
@@ -85,7 +85,7 @@ PRODUCTS = {
     'IULIVZYME': ('280d632e', 'Iulivzyme', None, 'Liver & herbal', 'Ayurvedic liver tonic'),
     'TRANSZYME': ('d2ca1b36', 'Transzyme', None, 'Gastro care', 'Fungal diastase with carminatives'),
     'COFCISSYP': ('d22870fc', 'Cofcis', None, 'Respiratory', 'Dextromethorphan 10 mg + Chlorpheniramine 2 mg + Phenylpropanolamine 5 mg'),
-    'VECOF': ('d22870fc', 'Vecof', None, 'Respiratory', 'Dextromethorphan 10 mg + Chlorpheniramine 2 mg + Phenylpropanolamine 5 mg'),
+    'VECOF': ('d22870fc', 'Vecof', None, 'Respiratory', 'Dextromethorphan 10 mg + Chlorpheniramine 2 mg + Phenylephrine 5 mg'),
     'HEYDAY(SUGARFREE))': ('39764188', 'Heyday Sugar Free', None, 'Nutrition', 'Lycopene 1000 mcg + Methylcobalamin 500 mcg + Vitamin A 2500 IU + Vitamin E 10 IU + Selenium 35 mcg + Zinc 3 mg + Manganese 2 mg + Iodine 100 mcg + Copper 500 mcg + Thiamine 2 mg + Riboflavine 3 mg + Pyridoxine 1.5 mg + Coenzyme Q10 40 mg'),
     'HEYDAYJUNIOR': ('201684ff', 'Heyday Junior', None, 'Nutrition', 'Vitamin A 800 IU + Vitamin D3 10 IU + Vitamin E 25 IU + Thiamine HCl 0.75 mg + Riboflavin sodium phosphate 0.75 mg + Pyridoxine HCl 0.5 mg + Cyanocobalamin 0.5 mcg + D-panthenol 0.5 mg + Nicotinamide 7.5 mg + L-lysine HCl 50 mg + Potassium iodide 50 mcg + Copper sulphate 100 mcg + Zinc sulphate 22.2 mg'),
     'LIVGOLDSYP': ('c50deb03', 'Liv Gold', None, 'Liver & herbal', 'Silymarin extract + L-aspartate + Vitamins'),
@@ -106,12 +106,12 @@ PACK_FIXES = {
 #   ZESTY      1500 mcg: confirmed by the owner (matches the 2023 flyer), 2026-12-23
 #   BANGZ      alpha lipoic acid 100 mg: confirmed by the owner, 2026-12-23
 #   CISCLOX-LB "NA" in the sheet is a stray note; product still sold (owner, 2026-12-23)
+#   VECOF      phenylephrine 5 mg, from the 2023 flyer (owner chose flyer values, 2026-12-23)
+#   HEYDAYTAB  composition from the 2023 flyer (owner chose flyer values, 2026-12-23)
 #   EMPOWERENGDRINK  composition and per-serving values from the pack label (photo, 2026-12-23)
 
 QUERIES = {
-    'QUCISCREAM': 'Clobetasol 0.5%: the usual topical strength is 0.05%.',
-    'VECOF': 'Sheet: Phenylpropanolamine 5 mg (same as Cofcis). 2023 flyer: Phenylephrine 5 mg.',
-    'HEYDAYTAB': 'Composition differs from the 2023 flyer (ginseng, hyaluronic acid, biotin, boswellia, lutein).',
+    'QUCISCREAM': 'Clobetasol 0.5%: the usual topical strength is 0.05%. Not on the 2023 flyer; needs the pack.',
     'EMPOWERENGDRINK': 'Sheet pack size 105 g; the label says "Mix 100 gm in 750 ml". Confirm the pack weight.',
 }
 

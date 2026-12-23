@@ -196,7 +196,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Heyday",
   "group": "tablet",
   "form": "Tablet",
-  "comp": "Lycopene 5000 mcg + Methylcobalamin 500 mcg + Vitamin A 2500 IU + Vitamin C 50 mg + Vitamin E 20 mg + Zinc sulphate 27.45 mg + Selenium dioxide 70 mcg",
+  "comp": "Lycopene 5000 mcg + Ginseng 45 mg + Hyaluronic acid 5 mg + Biotin 25 mcg + Boswellia 250 mg + Lutein 250 mcg + Multivitamins and multiminerals",
   "pack": "10 x 10",
   "mrp": 164.0,
   "area": "Nutrition"
@@ -346,7 +346,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Vecof",
   "group": "liquid",
   "form": "Syrup",
-  "comp": "Dextromethorphan 10 mg + Chlorpheniramine 2 mg + Phenylpropanolamine 5 mg",
+  "comp": "Dextromethorphan 10 mg + Chlorpheniramine 2 mg + Phenylephrine 5 mg",
   "pack": "100 ml",
   "mrp": 112.5,
   "area": "Respiratory"

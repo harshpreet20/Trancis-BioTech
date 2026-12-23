@@ -109,13 +109,20 @@ A storyboard rail (desktop) and a floating chapter chip (all sizes) show which s
    - Bang Z: alpha lipoic acid 100 mg (owner).
    - Cisclox-LB: still sold; "NA" in the sheet is a stray note (owner).
    - Heyday Gold: pack 1 x 10 (owner).
+   - Vecof: phenylephrine 5 mg, from the 2023 flyer (owner chose the flyer).
+   - Heyday tablet: composition from the 2023 flyer (owner chose the flyer).
    - Empower Energy Drink: composition and per-serving values taken from the pack label. The serving is 15 g, not 35 g; carbohydrate is 13.5 g; the label adds zinc 10 mg and has no sugar figure.
 
    Still open. The site shows the sheet value until these are answered, and the build prints them:
-   - Qucis: clobetasol 0.5%. The usual topical strength is 0.05%.
-   - Vecof: phenylpropanolamine 5 mg in the sheet (identical to Cofcis), phenylephrine 5 mg on the flyer.
-   - Heyday tablet: the sheet and flyer compositions differ.
+   - Qucis: clobetasol 0.5%. The usual topical strength is 0.05%. Qucis is not on the flyer, so the pack is the only source.
    - Empower Energy Drink: the sheet says 105 g; the label's "Mix 100 gm in 750 ml" suggests 100 g.
+
+   The flyer also disagrees with the sheet on products nobody has queried yet; the site follows the sheet for these:
+   - Cisclox-LB: cloxacillin on the flyer, dicloxacillin in the sheet; the flyer adds lactic acid bacillus 60 million spores.
+   - Bang Z: alpha lipoic acid 10 mg on the flyer (owner confirmed 100 mg).
+   - Ferocis XT, Heyday Gold, Heyday Forte, Heyday syrup, Heyday Junior, Gut 2+, Cycloaid, Transzyme, Prored, Excof: the flyer lists different or fuller compositions.
+   - Monte Trio and Heyday Recharge are on the flyer but not in the sheet.
+
 2. **Regulatory review.** The finder publishes composition and MRP for prescription medicines, with a note that they are for use under a registered medical practitioner. Have this checked against the Drugs and Magic Remedies Act and UCPMP 2024 before the domain goes live.
 3. **Quality copy.** The Quality chapter states batch testing, QA release and manufacture under Schedule M GMP at licensed facilities. Confirm these with the manufacturing partner, or edit them.
 4. **Phone numbers.** +91 70116 78839 and +91 93126 84466 come from the 2023 flyer. Confirm that they are current and that they may be used for side-effect reports.
