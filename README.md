@@ -104,15 +104,18 @@ A storyboard rail (desktop) and a floating chapter chip (all sizes) show which s
 
 ## Before launch
 
-1. **Sheet queries.** These sheet values look wrong or conflict with the 2023 flyer. The site shows the sheet value until the sheet is corrected. The build prints the same list.
-   - Zesty: methylcobalamin 500 mcg in the sheet, 1500 mcg on the flyer.
-   - Bang Z: alpha lipoic acid 100 mcg. Should it be 100 mg?
-   - Cisclox-LB: the composition cell ends in "NA". Is the product still available?
-   - Heyday Gold: pack size 1x11. Should it be 1x10?
+1. **Sheet queries.** Resolved on 2026-12-23 and applied in `tools/sheet_to_catalogue.py`; the sheet itself still holds the old values, so correct it too:
+   - Zesty: methylcobalamin 1500 mcg (owner; matches the flyer).
+   - Bang Z: alpha lipoic acid 100 mg (owner).
+   - Cisclox-LB: still sold; "NA" in the sheet is a stray note (owner).
+   - Heyday Gold: pack 1 x 10 (owner).
+   - Empower Energy Drink: composition and per-serving values taken from the pack label. The serving is 15 g, not 35 g; carbohydrate is 13.5 g; the label adds zinc 10 mg and has no sugar figure.
+
+   Still open. The site shows the sheet value until these are answered, and the build prints them:
    - Qucis: clobetasol 0.5%. The usual topical strength is 0.05%.
-   - Empower Energy Drink: carbohydrate 13.5 mg and sugar 10.35 mg. Should these be grams?
-   - Vecof: phenylpropanolamine 5 mg in the sheet, phenylephrine 5 mg on the flyer.
-   - Heyday tablet: the composition differs from the flyer (ginseng, biotin, boswellia and lutein on the flyer).
+   - Vecof: phenylpropanolamine 5 mg in the sheet (identical to Cofcis), phenylephrine 5 mg on the flyer.
+   - Heyday tablet: the sheet and flyer compositions differ.
+   - Empower Energy Drink: the sheet says 105 g; the label's "Mix 100 gm in 750 ml" suggests 100 g.
 2. **Regulatory review.** The finder publishes composition and MRP for prescription medicines, with a note that they are for use under a registered medical practitioner. Have this checked against the Drugs and Magic Remedies Act and UCPMP 2024 before the domain goes live.
 3. **Quality copy.** The Quality chapter states batch testing, QA release and manufacture under Schedule M GMP at licensed facilities. Confirm these with the manufacturing partner, or edit them.
 4. **Phone numbers.** +91 70116 78839 and +91 93126 84466 come from the 2023 flyer. Confirm that they are current and that they may be used for side-effect reports.

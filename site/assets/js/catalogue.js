@@ -16,7 +16,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Zesty",
   "group": "injection",
   "form": "Injection",
-  "comp": "Methylcobalamin 500 mcg",
+  "comp": "Methylcobalamin 1500 mcg",
   "pack": "1 ml",
   "mrp": 85.0,
   "area": "Nutrition"
@@ -176,7 +176,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Bang Z",
   "group": "capsule",
   "form": "Capsule",
-  "comp": "Methylcobalamin 1500 mcg + Alpha lipoic acid 100 mcg + Vitamin B1 10 mg + Vitamin B6 3 mg + Folic acid 1.5 mg + Zinc 4 mg",
+  "comp": "Methylcobalamin 1500 mcg + Alpha lipoic acid 100 mg + Vitamin B1 10 mg + Vitamin B6 3 mg + Folic acid 1.5 mg + Zinc 4 mg",
   "pack": "10 x 10",
   "mrp": 173.73,
   "area": "Nutrition"
@@ -227,7 +227,7 @@ window.TRANCIS_CATALOGUE = [
   "group": "capsule",
   "form": "Capsule",
   "comp": "Coenzyme Q10 50 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids",
-  "pack": "1 x 11",
+  "pack": "1 x 10",
   "mrp": 350.0,
   "area": "Nutrition"
  },
@@ -286,7 +286,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Empower Energy Drink",
   "group": "topical",
   "form": "Oral powder",
-  "comp": "Carbohydrate 13.5 mg (sugar 10.35 mg), sodium 142.5 mg, potassium 75 mg, magnesium 9 mg, calcium 7.5 mg, chloride 165 mg. Energy 54 kcal per 35 g",
+  "comp": "Sucrose 69%, glucose 21%, sodium citrate, sodium chloride, potassium chloride, magnesium sulphate, calcium lactate and zinc. Per 15 g serving: energy 54 kcal, carbohydrate 13.5 g, sodium 142.5 mg, potassium 75 mg, magnesium 9 mg, calcium 7.5 mg, chloride 165 mg, zinc 10 mg",
   "pack": "105 g",
   "mrp": 85.0,
   "area": "Nutrition"

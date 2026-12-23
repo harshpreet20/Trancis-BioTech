@@ -52,7 +52,7 @@ AREAS = [
 #         the section default, therapy area, composition as published)
 PRODUCTS = {
     'PANCIS40MG': ('20c73bbf', 'Pancis 40 Injection', None, 'Gastro care', 'Pantoprazole 40 mg'),
-    'ZESTY': ('5b843cac', 'Zesty', None, 'Nutrition', 'Methylcobalamin 500 mcg'),
+    'ZESTY': ('5b843cac', 'Zesty', None, 'Nutrition', 'Methylcobalamin 1500 mcg'),
     'TRANS-D': ('e2f40905', 'Trans-D', None, 'Nutrition', 'Cholecalciferol 600,000 IU'),
     'CISCO-SP': ('6e796d11', 'Cisco-SP', None, 'Pain relief', 'Aceclofenac 100 mg + Paracetamol 325 mg + Serratiopeptidase 15 mg'),
     'CISCAL': ('886a7950', 'Ciscal', None, 'Nutrition', 'Calcium carbonate 1250 mg (elemental calcium 500 mg) + Vitamin D3 IP 250 IU + Magnesium 100 mg + Zinc 4 mg'),
@@ -68,7 +68,7 @@ PRODUCTS = {
     'ZIN': ('bc18ddc6', 'Zin', None, 'Respiratory', 'Levocetirizine 5 mg'),
     'OFCISOZ': ('8dbb78a9', 'Ofcis OZ', None, 'Anti-infectives', 'Ofloxacin 200 mg + Ornidazole 500 mg'),
     'FEROCISXT': ('32e4c1ea', 'Ferocis XT', None, 'Nutrition', 'Ferrous ascorbate 100 mg + Folic acid 5 mg + Adenosylcobalamin 200 mcg + Zinc 7.5 mg'),
-    'BANGZ': ('4e0493b7', 'Bang Z', None, 'Nutrition', 'Methylcobalamin 1500 mcg + Alpha lipoic acid 100 mcg + Vitamin B1 10 mg + Vitamin B6 3 mg + Folic acid 1.5 mg + Zinc 4 mg'),
+    'BANGZ': ('4e0493b7', 'Bang Z', None, 'Nutrition', 'Methylcobalamin 1500 mcg + Alpha lipoic acid 100 mg + Vitamin B1 10 mg + Vitamin B6 3 mg + Folic acid 1.5 mg + Zinc 4 mg'),
     'CISCLOX-LB': ('e81398d8', 'Cisclox-LB', None, 'Anti-infectives', 'Amoxycillin trihydrate 250 mg + Dicloxacillin sodium 250 mg'),
     'HEYDAYTAB': ('e670d265', 'Heyday', 'Tablet', 'Nutrition', 'Lycopene 5000 mcg + Methylcobalamin 500 mcg + Vitamin A 2500 IU + Vitamin C 50 mg + Vitamin E 20 mg + Zinc sulphate 27.45 mg + Selenium dioxide 70 mcg'),
     'HEYDAYFORTETAB': ('f7a1841b', 'Heyday Forte', 'Tablet', 'Nutrition', 'Coenzyme Q10 100 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids'),
@@ -79,7 +79,7 @@ PRODUCTS = {
     'DARDENDTUBE': ('afcbda48', 'Dardend', 'Gel', 'Pain relief', 'Diclofenac diethylamine + Menthol + Methyl salicylate + Linseed oil'),
     'DERMICISTF': ('d8ff0597', 'Dermicis TF', 'Cream', 'Skin & dental', 'Ofloxacin + Tinidazole + Terbinafine + Clobetasol + Dexpanthenol'),
     'QUCISCREAM': ('e786e102', 'Qucis', 'Cream', 'Skin & dental', 'Ketoconazole 2% + Iodochlorhydroxyquinoline 1% + Tolnaftate 1% + Neomycin 0.1% + Clobetasol 0.5% + Dexpanthenol'),
-    'EMPOWERENGDRINK': ('194b32cd', 'Empower Energy Drink', 'Oral powder', 'Nutrition', 'Carbohydrate 13.5 mg (sugar 10.35 mg), sodium 142.5 mg, potassium 75 mg, magnesium 9 mg, calcium 7.5 mg, chloride 165 mg. Energy 54 kcal per 35 g'),
+    'EMPOWERENGDRINK': ('194b32cd', 'Empower Energy Drink', 'Oral powder', 'Nutrition', 'Sucrose 69%, glucose 21%, sodium citrate, sodium chloride, potassium chloride, magnesium sulphate, calcium lactate and zinc. Per 15 g serving: energy 54 kcal, carbohydrate 13.5 g, sodium 142.5 mg, potassium 75 mg, magnesium 9 mg, calcium 7.5 mg, chloride 165 mg, zinc 10 mg'),
     'HEYDYNE': ('0b22796e', 'Heydyne', 'Toothpaste', 'Skin & dental', 'Potassium nitrate 5% + Sodium monofluorophosphate 0.7% + Triclosan'),
     'PROREDPOWDER': ('46afd51a', 'Prored', 'Oral powder', 'Nutrition', 'Lycopene + Protein 5 mg + Calcium 225 mg + Iron 7.5 mg + Zinc 5 mg + Phosphorus 174 mg + Vitamins'),
     'IULIVZYME': ('280d632e', 'Iulivzyme', None, 'Liver & herbal', 'Ayurvedic liver tonic'),
@@ -96,15 +96,23 @@ PRODUCTS = {
     'EXCOF': ('0a159d07', 'Excof', None, 'Respiratory', 'Terbutaline sulphate 1.25 mg + Ambroxol 15 mg + Guaiphenesin 50 mg + Menthol 2 mg'),
 }
 
+# Pack sizes the owner confirmed as wrong in the sheet: key -> (sheet value, correct value).
+# Applied only while the sheet still holds the old value, so a sheet fix wins.
+PACK_FIXES = {
+    'HEYDAYGOLD': ('1x11', '1 x 10'),  # confirmed by the owner, 2026-12-23
+}
+
+# Sources for corrections made in PRODUCTS (sheet cell left as it is):
+#   ZESTY      1500 mcg: confirmed by the owner (matches the 2023 flyer), 2026-12-23
+#   BANGZ      alpha lipoic acid 100 mg: confirmed by the owner, 2026-12-23
+#   CISCLOX-LB "NA" in the sheet is a stray note; product still sold (owner, 2026-12-23)
+#   EMPOWERENGDRINK  composition and per-serving values from the pack label (photo, 2026-12-23)
+
 QUERIES = {
-    'ZESTY': 'Sheet: Methylcobalamin 500 mcg. 2023 flyer: 1500 mcg.',
-    'BANGZ': 'Alpha lipoic acid 100 mcg: should it be 100 mg?',
-    'CISCLOX-LB': 'Composition ends in "NA": is the product still available?',
-    'HEYDAYGOLD': 'Pack size 1x11: should it be 1x10?',
     'QUCISCREAM': 'Clobetasol 0.5%: the usual topical strength is 0.05%.',
-    'EMPOWERENGDRINK': 'Carbohydrate 13.5 mg, sugar 10.35 mg: should these be grams?',
-    'VECOF': 'Sheet: Phenylpropanolamine 5 mg. 2023 flyer: Phenylephrine 5 mg.',
-    'HEYDAYTAB': 'Composition differs from the 2023 flyer (ginseng, biotin, boswellia, lutein).',
+    'VECOF': 'Sheet: Phenylpropanolamine 5 mg (same as Cofcis). 2023 flyer: Phenylephrine 5 mg.',
+    'HEYDAYTAB': 'Composition differs from the 2023 flyer (ginseng, hyaluronic acid, biotin, boswellia, lutein).',
+    'EMPOWERENGDRINK': 'Sheet pack size 105 g; the label says "Mix 100 gm in 750 ml". Confirm the pack weight.',
 }
 
 
@@ -122,6 +130,13 @@ def clean_pack(text):
     t = re.sub(r'^(\d+)\s*(GM|G)$', r'\1 g', t)
     t = re.sub(r'^(\d+)\s*ML$', r'\1 ml', t)
     return t.replace('1 UNIT', '1 unit')
+
+
+def fixed_pack(k, raw):
+    fix = PACK_FIXES.get(k)
+    if fix and re.sub(r'\s+', '', raw).upper() == re.sub(r'\s+', '', fix[0]).upper():
+        return fix[1]
+    return clean_pack(raw)
 
 
 def main(argv):
@@ -159,7 +174,7 @@ def main(argv):
         group = 'tablet' if form and 'tablet' in form.lower() else section[0]
         products.append({
             'id': int(sn), 'name': display, 'group': group, 'form': form or section[1],
-            'comp': published, 'pack': clean_pack(pack), 'mrp': round(float(mrp), 2), 'area': area,
+            'comp': published, 'pack': fixed_pack(k, pack), 'mrp': round(float(mrp), 2), 'area': area,
         })
 
     gone = set(PRODUCTS) - {key(r[1]) for r in rows[1:] if len(r) > 1 and r[0].strip().isdigit()}
