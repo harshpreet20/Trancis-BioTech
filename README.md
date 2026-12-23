@@ -33,6 +33,8 @@ The script reads only S. N., product name, composition, pack size and MRP. The m
 
 Each product has a reviewed entry in `PRODUCTS` inside the script: display name, dosage form, therapy area and the composition as published (spelling corrected, numbers unchanged). The entry stores a fingerprint of the sheet's composition cell. If a composition changes, or a new product row appears, the build stops and names the row, so nothing unreviewed reaches the site. Pack size and MRP flow straight through.
 
+The script also writes the homepage's **Featured products** shelf into `site/index.html`, between the `featured:start` and `featured:end` markers, as static HTML that search engines can read without running JavaScript. To change which products appear, edit the `FEATURED` list in the script (one key per card, in order) and rerun it. Each card opens its product in the finder.
+
 Counts in `index.html` (43 products, the per-area and per-form counts, MRP bands, median MRP) are written into the page by hand. The script prints them on every run: if they change, update the page to match.
 
 ## Deploy on Vercel
@@ -100,7 +102,7 @@ A storyboard rail (desktop) and a floating chapter chip (all sizes) show which s
   - Portfolio pinning needs at least 620px of height. Below that, the cards scroll sideways natively.
   - The sticky Quality column drops its step counter on screens shorter than 820px, so it always fits.
   - On touch screens, buttons and links are at least 44px tall, and hover-only motion is limited to devices with a real hover.
-- **SEO:** a single H1, ordered H2 and H3 headings, meta description, canonical, Open Graph, and Organization JSON-LD with sales phone contact points and `areaServed: IN`. The product list renders client-side; Google renders it, but per-product pages (one URL per brand, server-rendered) are the next step for ranking on brand and molecule searches. Images have dimensions and lazy loading, and the hero image is preloaded.
+- **SEO:** a single H1, ordered H2 and H3 headings, meta description, canonical, Open Graph, and Organization JSON-LD with sales phone contact points and `areaServed: IN`. The product list renders client-side; Google renders it, but per-product pages (one URL per brand, server-rendered) are the next step for ranking on brand and molecule searches. Images have dimensions and lazy loading, and the hero image is preloaded. The featured shelf is static HTML, so its six brands, compositions and MRPs are indexable on the first render.
 
 ## Before launch
 
@@ -130,7 +132,7 @@ A storyboard rail (desktop) and a floating chapter chip (all sizes) show which s
 2. **Regulatory review.** The finder publishes composition and MRP for prescription medicines, with a note that they are for use under a registered medical practitioner. Have this checked against the Drugs and Magic Remedies Act and UCPMP 2024 before the domain goes live.
 3. **Quality copy.** The Quality chapter states batch testing, QA release and manufacture under Schedule M GMP at licensed facilities. Confirm these with the manufacturing partner, or edit them.
 4. **Phone numbers.** +91 70116 78839 and +91 93126 84466 come from the 2023 flyer. Confirm that they are current and that they may be used for side-effect reports.
-5. **Imagery.** The Drive folder holds two CorelDraw files and no photos. The smaller file is the product flyer. The larger one (`TRANCIS BIOTECH FINAL 2023.cdr`, 37 MB) is over the Drive connector's 10 MB limit. The photos in `site/assets/img` are still AI-generated stand-ins. Replace them with real pack shots (JPG or PNG, at least 1600 px wide).
+5. **Imagery.** The Drive folder holds two CorelDraw files and no photos. The smaller file is the product flyer. The larger one (`TRANCIS BIOTECH FINAL 2023.cdr`, 37 MB) is over the Drive connector's 10 MB limit. The photos in `site/assets/img` are still AI-generated stand-ins, including the hero (`hero-sales.jpg`, a medical representative with a pharmacist; the packs in it are deliberately unbranded). Replace them with real pack shots (JPG or PNG, at least 1600 px wide).
 6. **Domain.** Canonical, OG and JSON-LD URLs assume `www.trancisbiotech.com`.
 7. **Legal pages.** Privacy and Disclaimer link to the footer. Write them before launch.
 8. **Film.** `film/` still has the first draft's content (global footprint, oncology and biosimilars, placeholder stats). Re-cut it from the current site before rendering.

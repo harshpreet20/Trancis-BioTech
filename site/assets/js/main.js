@@ -702,12 +702,31 @@
       render();
       $$('.finder__row', list)[focusAt]?.focus();
     });
-    reset.addEventListener('click', () => {
+    const clearFilters = () => {
       q.value = ''; state.q = ''; state.area = 'all'; state.forms.clear();
       areaBtns.forEach((x) => x.setAttribute('aria-checked', String(x.dataset.value === 'all')));
       formBtns.forEach((x) => x.setAttribute('aria-pressed', 'false'));
-      moveThumb(); update(); q.focus();
-    });
+      moveThumb();
+    };
+    reset.addEventListener('click', () => { clearFilters(); update(); q.focus(); });
+
+    // Featured cards on the homepage open their product here: clear the filters,
+    // make sure its row is rendered, select it, then scroll to it.
+    $$('[data-open-product]').forEach((a) => a.addEventListener('click', (e) => {
+      const id = Number(a.dataset.openProduct);
+      const i = CATALOGUE.findIndex((p) => p.id === id);
+      if (i < 0) return; // unknown id: fall back to the plain #products link
+      e.preventDefault();
+      clearFilters();
+      state.all = i >= PAGE;
+      render();
+      show(CATALOGUE[i]);
+      const row = $(`.finder__row[data-id="${id}"]`, list);
+      const narrow = matchMedia('(max-width: 900px)').matches;
+      (narrow ? detail : list.closest('section')).scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+      row?.focus({ preventScroll: true });
+      history.replaceState(null, '', '#products');
+    }));
     // "/" focuses search unless the user is typing elsewhere
     addEventListener('keydown', (e) => {
       if (e.key !== '/' || e.target.closest('input, textarea, select')) return;
