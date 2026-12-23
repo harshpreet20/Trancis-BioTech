@@ -615,7 +615,8 @@
         d.area.textContent = p.area;
         d.name.textContent = p.name;
         d.form.textContent = p.form;
-        d.comp.textContent = p.comp;
+        // Keep each amount on one line with its unit ("25 mg", "60 million spores").
+        d.comp.textContent = p.comp.replace(/(\d) (?=(?:mg|mcg|g|IU|ml|million)\b)/g, '$1\u00a0');
         d.pack.textContent = p.pack;
         d.mrp.textContent = rupees(p.mrp);
       };

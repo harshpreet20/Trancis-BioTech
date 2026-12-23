@@ -111,16 +111,21 @@ A storyboard rail (desktop) and a floating chapter chip (all sizes) show which s
    - Heyday Gold: pack 1 x 10 (owner).
    - Vecof: phenylephrine 5 mg, from the 2023 flyer (owner chose the flyer).
    - Heyday tablet: composition from the 2023 flyer (owner chose the flyer).
+   - Every other product on the flyer now uses the flyer composition (owner, 2026-12-23): Cisclav 625 LB, CVC-200 LB, CVC-O LB, Mefcis, Ferocis XT, Heyday Forte, Heyday Gold (now a tablet, bottle of 10), Gut 2+, Prored, Transzyme, Heyday Junior, Heyday Sugar Free, Cycloaid, Excof LS, Excof and Gargalin. Bang Z keeps the owner-confirmed 100 mg alpha lipoic acid (flyer: 10 mg) and the sheet's zinc 4 mg.
    - Empower Energy Drink: composition and per-serving values taken from the pack label. The serving is 15 g, not 35 g; carbohydrate is 13.5 g; the label adds zinc 10 mg and has no sugar figure.
 
    Still open. The site shows the sheet value until these are answered, and the build prints them:
    - Qucis: clobetasol 0.5%. The usual topical strength is 0.05%. Qucis is not on the flyer, so the pack is the only source.
    - Empower Energy Drink: the sheet says 105 g; the label's "Mix 100 gm in 750 ml" suggests 100 g.
 
-   The flyer also disagrees with the sheet on products nobody has queried yet; the site follows the sheet for these:
-   - Bang Z: alpha lipoic acid 10 mg on the flyer (owner confirmed 100 mg).
-   - Ferocis XT, Heyday Gold, Heyday Forte, Heyday syrup, Heyday Junior, Gut 2+, Cycloaid, Transzyme, Prored, Excof: the flyer lists different or fuller compositions.
-   - Monte Trio and Heyday Recharge are on the flyer but not in the sheet.
+   Flyer readings to confirm against the packs (the flyer is abbreviated in places):
+   - Heyday Sugar Free is mapped to the flyer's "Heyday syrup 250 ml". The flyer composition has no lycopene or coenzyme Q10 and does not say sugar-free.
+   - Gut 2+: "150ms" read as 150 million spores.
+   - Prored: "K 45mcg" read as vitamin K, "Co 2mg" as copper, "Ma 1mg" as manganese. Only protein is stated per 100 g.
+   - Heyday Forte and Heyday Gold: "EPE" read as EPA.
+   - Heyday Junior: "Fe.44mg" read as iron 0.44 mg; "B2.75mg", "B1.70mg", "B6.50mg" as 0.75, 0.7 and 0.5 mg.
+
+   Monte Trio (montelukast 10 mg + levocetirizine 5 mg + ambroxol 75 mg SR) and Heyday Recharge (5 g sachet) are on the flyer but not in the sheet, so they have no MRP or pack size and are not on the site.
 
 2. **Regulatory review.** The finder publishes composition and MRP for prescription medicines, with a note that they are for use under a registered medical practitioner. Have this checked against the Drugs and Magic Remedies Act and UCPMP 2024 before the domain goes live.
 3. **Quality copy.** The Quality chapter states batch testing, QA release and manufacture under Schedule M GMP at licensed facilities. Confirm these with the manufacturing partner, or edit them.

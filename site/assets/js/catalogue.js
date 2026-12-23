@@ -76,7 +76,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Mefcis",
   "group": "tablet",
   "form": "Tablet",
-  "comp": "Drotaverine HCl 80 mg + Mefenamic acid 250 mg",
+  "comp": "Drotaverine 80 mg + Mefenamic acid 250 mg",
   "pack": "10 x 10",
   "mrp": 130.0,
   "area": "Pain relief"
@@ -96,7 +96,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Cisclav 625 LB",
   "group": "tablet",
   "form": "Tablet",
-  "comp": "Amoxycillin 500 mg + Clavulanic acid 125 mg + Lactic acid bacillus",
+  "comp": "Amoxycillin 500 mg + Clavulanate 125 mg + Lactic acid bacillus 60 million spores",
   "pack": "10 x 10",
   "mrp": 260.0,
   "area": "Anti-infectives"
@@ -106,7 +106,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "CVC-200 LB",
   "group": "tablet",
   "form": "Tablet",
-  "comp": "Cefixime 200 mg",
+  "comp": "Cefixime 200 mg + Lactic acid bacillus 60 million spores",
   "pack": "10 x 10",
   "mrp": 200.0,
   "area": "Anti-infectives"
@@ -166,7 +166,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Ferocis XT",
   "group": "tablet",
   "form": "Tablet",
-  "comp": "Ferrous ascorbate 100 mg + Folic acid 5 mg + Adenosylcobalamin 200 mcg + Zinc 7.5 mg",
+  "comp": "Ferrous ascorbate 100 mg + Cyanocobalamin 15 mcg + Folic acid 1.5 mg + Zinc 22.5 mg",
   "pack": "10 x 10",
   "mrp": 183.0,
   "area": "Nutrition"
@@ -206,7 +206,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Heyday Forte",
   "group": "tablet",
   "form": "Tablet",
-  "comp": "Coenzyme Q10 100 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids",
+  "comp": "Coenzyme Q10 100 mg + L-arginine 50 mg + L-carnitine 250 mg + Lycopene 5000 mcg + Grape seed extract + EPA + DHA + Multivitamins and multiminerals",
   "pack": "1 x 10",
   "mrp": 600.0,
   "area": "Nutrition"
@@ -216,7 +216,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Gut 2+",
   "group": "capsule",
   "form": "Capsule",
-  "comp": "Prebiotic and probiotic",
+  "comp": "Fructooligosaccharide 200 mg + L-glutamine 100 mg + Fungal amylase 50 mg + Bifidobacterium bifidum 150 million spores + Bifidobacterium longum 150 million spores + Lactobacillus acidophilus 300 million spores + Streptococcus thermophilus 150 million spores + Vitamin C 10 mg + Zinc 4 mg + Cranberry (Vaccinium oxycoccos) dried fruit powder 5 mg",
   "pack": "10 x 10",
   "mrp": 180.0,
   "area": "Gastro care"
@@ -224,9 +224,9 @@ window.TRANCIS_CATALOGUE = [
  {
   "id": 23,
   "name": "Heyday Gold",
-  "group": "capsule",
-  "form": "Capsule",
-  "comp": "Coenzyme Q10 50 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids",
+  "group": "tablet",
+  "form": "Tablet",
+  "comp": "Coenzyme Q10 50 mg + L-arginine 50 mg + L-carnitine 250 mg + Lycopene 5000 mcg + Grape seed extract + EPA + DHA + Multivitamins and multiminerals",
   "pack": "1 x 10",
   "mrp": 350.0,
   "area": "Nutrition"
@@ -306,7 +306,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Prored",
   "group": "topical",
   "form": "Oral powder",
-  "comp": "Lycopene + Protein 5 mg + Calcium 225 mg + Iron 7.5 mg + Zinc 5 mg + Phosphorus 174 mg + Vitamins",
+  "comp": "Protein 25 g per 100 g + L-lysine 25 mg + Vitamin A 5000 IU + Vitamin B1 5 mg + Vitamin B2 5 mg + Vitamin B6 3 mg + Vitamin B12 5 mcg + Vitamin C 30 mg + Vitamin E 5 mg + Calcium D-pantothenate 3 mg + Folic acid 1.5 mg + DHA 80 mg + Niacinamide 25 mg + Calcium 600 mg + Phosphorus 425 mg + Selenium 60 mcg + Vitamin K 45 mcg + Iron 10 mg + Magnesium 10 mg + Zinc 7 mg + Copper 2 mg + Manganese 1 mg + Iodine 0.1 mg + Chromium 75 mcg",
   "pack": "200 g",
   "mrp": 222.5,
   "area": "Nutrition"
@@ -326,7 +326,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Transzyme",
   "group": "liquid",
   "form": "Syrup",
-  "comp": "Fungal diastase with carminatives",
+  "comp": "Fungal diastase (1:1200) 50 mg + Pepsin (1:3000) 10 mg per 5 ml",
   "pack": "200 ml",
   "mrp": 150.0,
   "area": "Gastro care"
@@ -356,7 +356,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Heyday Sugar Free",
   "group": "liquid",
   "form": "Syrup",
-  "comp": "Lycopene 1000 mcg + Methylcobalamin 500 mcg + Vitamin A 2500 IU + Vitamin E 10 IU + Selenium 35 mcg + Zinc 3 mg + Manganese 2 mg + Iodine 100 mcg + Copper 500 mcg + Thiamine 2 mg + Riboflavine 3 mg + Pyridoxine 1.5 mg + Coenzyme Q10 40 mg",
+  "comp": "Iodine 50 mcg + Cyanocobalamin 250 mcg + Pyridoxine 1.5 mg + Nicotinamide 25 mg + Folic acid 3 mg + Magnesium 0.8 mg + Copper 100 mcg + Selenium 10 mcg + Molybdenum 8 mcg + Vitamin C 50 mg + Vitamin E 25 mg + Vitamin D 200 IU + Vitamin A 500 IU + Thiamine 2 mg",
   "pack": "250 ml",
   "mrp": 235.0,
   "area": "Nutrition"
@@ -366,7 +366,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Heyday Junior",
   "group": "liquid",
   "form": "Syrup",
-  "comp": "Vitamin A 800 IU + Vitamin D3 10 IU + Vitamin E 25 IU + Thiamine HCl 0.75 mg + Riboflavin sodium phosphate 0.75 mg + Pyridoxine HCl 0.5 mg + Cyanocobalamin 0.5 mcg + D-panthenol 0.5 mg + Nicotinamide 7.5 mg + L-lysine HCl 50 mg + Potassium iodide 50 mcg + Copper sulphate 100 mcg + Zinc sulphate 22.2 mg",
+  "comp": "Sodium 1.7 mg + Vitamin B3 11 mg + L-lysine 75 mg + Zinc 5 mg + Vitamin E 2.5 mg + Vitamin B5 1.25 mg + Vitamin B2 0.75 mg + Vitamin B1 0.7 mg + Vitamin B6 0.5 mg + Vitamin A 375 mcg + Vitamin B12 0.5 mcg + Vitamin D3 2.5 mcg + Iron 0.44 mg + Copper 100 mcg + Iodine 50 mcg + Selenium 20 mcg + Omega-3 50 mg + Magnesium 2 mg",
   "pack": "200 ml",
   "mrp": 170.0,
   "area": "Nutrition"
@@ -396,7 +396,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Gargalin",
   "group": "liquid",
   "form": "Gargle",
-  "comp": "Povidone-iodine 2%",
+  "comp": "Povidone-iodine 2% w/v",
   "pack": "100 ml",
   "mrp": 175.0,
   "area": "Anti-infectives"
@@ -406,7 +406,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Cycloaid",
   "group": "liquid",
   "form": "Syrup",
-  "comp": "Uterine tonic",
+  "comp": "Saraca indica 400 mg + Symplocos 150 mg + Abroma augusta 150 mg + Mesua ferrea 150 mg + Santalum album 200 mg + Withania 100 mg + Woodfordia floribunda 200 mg",
   "pack": "250 ml",
   "mrp": 165.0,
   "area": "Women's health"
@@ -416,7 +416,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Excof LS",
   "group": "liquid",
   "form": "Syrup",
-  "comp": "Levosalbutamol 1 mg + Ambroxol HCl 30 mg + Guaiphenesin 50 mg",
+  "comp": "Ambroxol 30 mg + Levosalbutamol 1 mg + Guaiphenesin 50 mg",
   "pack": "100 ml",
   "mrp": 150.0,
   "area": "Respiratory"
@@ -426,7 +426,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Excof",
   "group": "liquid",
   "form": "Syrup",
-  "comp": "Terbutaline sulphate 1.25 mg + Ambroxol 15 mg + Guaiphenesin 50 mg + Menthol 2 mg",
+  "comp": "Ambroxol 15 mg + Terbutaline 1.25 mg + Guaiphenesin 50 mg + Menthol 2.5 mg",
   "pack": "100 ml",
   "mrp": 135.0,
   "area": "Respiratory"

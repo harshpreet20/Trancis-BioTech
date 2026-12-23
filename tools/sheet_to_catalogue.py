@@ -58,22 +58,22 @@ PRODUCTS = {
     'CISCAL': ('886a7950', 'Ciscal', None, 'Nutrition', 'Calcium carbonate 1250 mg (elemental calcium 500 mg) + Vitamin D3 IP 250 IU + Magnesium 100 mg + Zinc 4 mg'),
     'KITO-DT': ('64cc39af', 'Kito-DT', 'Dispersible tablet', 'Pain relief', 'Ketorolac tromethamine 10 mg'),
     'CITRICOLDADV': ('b2c3328f', 'Citri Cold Adv', None, 'Respiratory', 'Paracetamol 500 mg + Phenylephrine 5 mg + Diphenhydramine 25 mg + Caffeine 30 mg'),
-    'MEFCISTAB': ('9ea40727', 'Mefcis', None, 'Pain relief', 'Drotaverine HCl 80 mg + Mefenamic acid 250 mg'),
+    'MEFCISTAB': ('9ea40727', 'Mefcis', None, 'Pain relief', 'Drotaverine 80 mg + Mefenamic acid 250 mg'),
     'MOTE-LC': ('8fe88e76', 'Mote-LC', None, 'Respiratory', 'Montelukast 10 mg + Levocetirizine 5 mg'),
-    'CISCLAV-625LB': ('a0b1a7ad', 'Cisclav 625 LB', None, 'Anti-infectives', 'Amoxycillin 500 mg + Clavulanic acid 125 mg + Lactic acid bacillus'),
-    'CVC-200LB': ('3c98a290', 'CVC-200 LB', None, 'Anti-infectives', 'Cefixime 200 mg'),
+    'CISCLAV-625LB': ('a0b1a7ad', 'Cisclav 625 LB', None, 'Anti-infectives', 'Amoxycillin 500 mg + Clavulanate 125 mg + Lactic acid bacillus 60 million spores'),
+    'CVC-200LB': ('3c98a290', 'CVC-200 LB', None, 'Anti-infectives', 'Cefixime 200 mg + Lactic acid bacillus 60 million spores'),
     'CVC-OLB': ('1fb8f1b1', 'CVC-O LB', None, 'Anti-infectives', 'Cefixime 200 mg + Ofloxacin 200 mg'),
     'GULIWER': ('cf5caa36', 'Guliwer', None, 'Liver & herbal', 'Carica papaya leaf extract + Tinospora cordifolia'),
     'PANCIS40': ('30453324', 'Pancis 40', None, 'Gastro care', 'Pantoprazole 40 mg'),
     'ZIN': ('bc18ddc6', 'Zin', None, 'Respiratory', 'Levocetirizine 5 mg'),
     'OFCISOZ': ('8dbb78a9', 'Ofcis OZ', None, 'Anti-infectives', 'Ofloxacin 200 mg + Ornidazole 500 mg'),
-    'FEROCISXT': ('32e4c1ea', 'Ferocis XT', None, 'Nutrition', 'Ferrous ascorbate 100 mg + Folic acid 5 mg + Adenosylcobalamin 200 mcg + Zinc 7.5 mg'),
+    'FEROCISXT': ('32e4c1ea', 'Ferocis XT', None, 'Nutrition', 'Ferrous ascorbate 100 mg + Cyanocobalamin 15 mcg + Folic acid 1.5 mg + Zinc 22.5 mg'),
     'BANGZ': ('4e0493b7', 'Bang Z', None, 'Nutrition', 'Methylcobalamin 1500 mcg + Alpha lipoic acid 100 mg + Vitamin B1 10 mg + Vitamin B6 3 mg + Folic acid 1.5 mg + Zinc 4 mg'),
     'CISCLOX-LB': ('e81398d8', 'Cisclox-LB', None, 'Anti-infectives', 'Amoxycillin 250 mg + Cloxacillin 250 mg + Lactic acid bacillus 60 million spores'),
     'HEYDAYTAB': ('e670d265', 'Heyday', 'Tablet', 'Nutrition', 'Lycopene 5000 mcg + Ginseng 45 mg + Hyaluronic acid 5 mg + Biotin 25 mcg + Boswellia 250 mg + Lutein 250 mcg + Multivitamins and multiminerals'),
-    'HEYDAYFORTETAB': ('f7a1841b', 'Heyday Forte', 'Tablet', 'Nutrition', 'Coenzyme Q10 100 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids'),
-    'GUT2+': ('0c830649', 'Gut 2+', None, 'Gastro care', 'Prebiotic and probiotic'),
-    'HEYDAYGOLD': ('52cf5399', 'Heyday Gold', None, 'Nutrition', 'Coenzyme Q10 50 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids'),
+    'HEYDAYFORTETAB': ('f7a1841b', 'Heyday Forte', 'Tablet', 'Nutrition', 'Coenzyme Q10 100 mg + L-arginine 50 mg + L-carnitine 250 mg + Lycopene 5000 mcg + Grape seed extract + EPA + DHA + Multivitamins and multiminerals'),
+    'GUT2+': ('0c830649', 'Gut 2+', None, 'Gastro care', 'Fructooligosaccharide 200 mg + L-glutamine 100 mg + Fungal amylase 50 mg + Bifidobacterium bifidum 150 million spores + Bifidobacterium longum 150 million spores + Lactobacillus acidophilus 300 million spores + Streptococcus thermophilus 150 million spores + Vitamin C 10 mg + Zinc 4 mg + Cranberry (Vaccinium oxycoccos) dried fruit powder 5 mg'),
+    'HEYDAYGOLD': ('52cf5399', 'Heyday Gold', 'Tablet', 'Nutrition', 'Coenzyme Q10 50 mg + L-arginine 50 mg + L-carnitine 250 mg + Lycopene 5000 mcg + Grape seed extract + EPA + DHA + Multivitamins and multiminerals'),
     'PANCISDSR': ('8c261b0e', 'Pancis DSR', None, 'Gastro care', 'Pantoprazole 40 mg + Domperidone 30 mg'),
     'RECEDDSR': ('a518bc9a', 'Reced DSR', None, 'Gastro care', 'Rabeprazole 20 mg + Domperidone 30 mg'),
     'DARDENDTUBE': ('afcbda48', 'Dardend', 'Gel', 'Pain relief', 'Diclofenac diethylamine + Menthol + Methyl salicylate + Linseed oil'),
@@ -81,19 +81,19 @@ PRODUCTS = {
     'QUCISCREAM': ('e786e102', 'Qucis', 'Cream', 'Skin & dental', 'Ketoconazole 2% + Iodochlorhydroxyquinoline 1% + Tolnaftate 1% + Neomycin 0.1% + Clobetasol 0.5% + Dexpanthenol'),
     'EMPOWERENGDRINK': ('194b32cd', 'Empower Energy Drink', 'Oral powder', 'Nutrition', 'Sucrose 69%, glucose 21%, sodium citrate, sodium chloride, potassium chloride, magnesium sulphate, calcium lactate and zinc. Per 15 g serving: energy 54 kcal, carbohydrate 13.5 g, sodium 142.5 mg, potassium 75 mg, magnesium 9 mg, calcium 7.5 mg, chloride 165 mg, zinc 10 mg'),
     'HEYDYNE': ('0b22796e', 'Heydyne', 'Toothpaste', 'Skin & dental', 'Potassium nitrate 5% + Sodium monofluorophosphate 0.7% + Triclosan'),
-    'PROREDPOWDER': ('46afd51a', 'Prored', 'Oral powder', 'Nutrition', 'Lycopene + Protein 5 mg + Calcium 225 mg + Iron 7.5 mg + Zinc 5 mg + Phosphorus 174 mg + Vitamins'),
+    'PROREDPOWDER': ('46afd51a', 'Prored', 'Oral powder', 'Nutrition', 'Protein 25 g per 100 g + L-lysine 25 mg + Vitamin A 5000 IU + Vitamin B1 5 mg + Vitamin B2 5 mg + Vitamin B6 3 mg + Vitamin B12 5 mcg + Vitamin C 30 mg + Vitamin E 5 mg + Calcium D-pantothenate 3 mg + Folic acid 1.5 mg + DHA 80 mg + Niacinamide 25 mg + Calcium 600 mg + Phosphorus 425 mg + Selenium 60 mcg + Vitamin K 45 mcg + Iron 10 mg + Magnesium 10 mg + Zinc 7 mg + Copper 2 mg + Manganese 1 mg + Iodine 0.1 mg + Chromium 75 mcg'),
     'IULIVZYME': ('280d632e', 'Iulivzyme', None, 'Liver & herbal', 'Ayurvedic liver tonic'),
-    'TRANSZYME': ('d2ca1b36', 'Transzyme', None, 'Gastro care', 'Fungal diastase with carminatives'),
+    'TRANSZYME': ('d2ca1b36', 'Transzyme', None, 'Gastro care', 'Fungal diastase (1:1200) 50 mg + Pepsin (1:3000) 10 mg per 5 ml'),
     'COFCISSYP': ('d22870fc', 'Cofcis', None, 'Respiratory', 'Dextromethorphan 10 mg + Chlorpheniramine 2 mg + Phenylpropanolamine 5 mg'),
     'VECOF': ('d22870fc', 'Vecof', None, 'Respiratory', 'Dextromethorphan 10 mg + Chlorpheniramine 2 mg + Phenylephrine 5 mg'),
-    'HEYDAY(SUGARFREE))': ('39764188', 'Heyday Sugar Free', None, 'Nutrition', 'Lycopene 1000 mcg + Methylcobalamin 500 mcg + Vitamin A 2500 IU + Vitamin E 10 IU + Selenium 35 mcg + Zinc 3 mg + Manganese 2 mg + Iodine 100 mcg + Copper 500 mcg + Thiamine 2 mg + Riboflavine 3 mg + Pyridoxine 1.5 mg + Coenzyme Q10 40 mg'),
-    'HEYDAYJUNIOR': ('201684ff', 'Heyday Junior', None, 'Nutrition', 'Vitamin A 800 IU + Vitamin D3 10 IU + Vitamin E 25 IU + Thiamine HCl 0.75 mg + Riboflavin sodium phosphate 0.75 mg + Pyridoxine HCl 0.5 mg + Cyanocobalamin 0.5 mcg + D-panthenol 0.5 mg + Nicotinamide 7.5 mg + L-lysine HCl 50 mg + Potassium iodide 50 mcg + Copper sulphate 100 mcg + Zinc sulphate 22.2 mg'),
+    'HEYDAY(SUGARFREE))': ('39764188', 'Heyday Sugar Free', None, 'Nutrition', 'Iodine 50 mcg + Cyanocobalamin 250 mcg + Pyridoxine 1.5 mg + Nicotinamide 25 mg + Folic acid 3 mg + Magnesium 0.8 mg + Copper 100 mcg + Selenium 10 mcg + Molybdenum 8 mcg + Vitamin C 50 mg + Vitamin E 25 mg + Vitamin D 200 IU + Vitamin A 500 IU + Thiamine 2 mg'),
+    'HEYDAYJUNIOR': ('201684ff', 'Heyday Junior', None, 'Nutrition', 'Sodium 1.7 mg + Vitamin B3 11 mg + L-lysine 75 mg + Zinc 5 mg + Vitamin E 2.5 mg + Vitamin B5 1.25 mg + Vitamin B2 0.75 mg + Vitamin B1 0.7 mg + Vitamin B6 0.5 mg + Vitamin A 375 mcg + Vitamin B12 0.5 mcg + Vitamin D3 2.5 mcg + Iron 0.44 mg + Copper 100 mcg + Iodine 50 mcg + Selenium 20 mcg + Omega-3 50 mg + Magnesium 2 mg'),
     'LIVGOLDSYP': ('c50deb03', 'Liv Gold', None, 'Liver & herbal', 'Silymarin extract + L-aspartate + Vitamins'),
     'PAMCISKID': ('b16c6fb2', 'Pamcis Kid', 'Suspension', 'Pain relief', 'Mefenamic acid 100 mg + Paracetamol 250 mg'),
-    'GARGALIN100ML': ('197bc0c9', 'Gargalin', 'Gargle', 'Anti-infectives', 'Povidone-iodine 2%'),
-    'CYCLOAID': ('596f1005', 'Cycloaid', None, "Women's health", 'Uterine tonic'),
-    'EXCOFLS': ('5ca5d658', 'Excof LS', None, 'Respiratory', 'Levosalbutamol 1 mg + Ambroxol HCl 30 mg + Guaiphenesin 50 mg'),
-    'EXCOF': ('0a159d07', 'Excof', None, 'Respiratory', 'Terbutaline sulphate 1.25 mg + Ambroxol 15 mg + Guaiphenesin 50 mg + Menthol 2 mg'),
+    'GARGALIN100ML': ('197bc0c9', 'Gargalin', 'Gargle', 'Anti-infectives', 'Povidone-iodine 2% w/v'),
+    'CYCLOAID': ('596f1005', 'Cycloaid', None, "Women's health", 'Saraca indica 400 mg + Symplocos 150 mg + Abroma augusta 150 mg + Mesua ferrea 150 mg + Santalum album 200 mg + Withania 100 mg + Woodfordia floribunda 200 mg'),
+    'EXCOFLS': ('5ca5d658', 'Excof LS', None, 'Respiratory', 'Ambroxol 30 mg + Levosalbutamol 1 mg + Guaiphenesin 50 mg'),
+    'EXCOF': ('0a159d07', 'Excof', None, 'Respiratory', 'Ambroxol 15 mg + Terbutaline 1.25 mg + Guaiphenesin 50 mg + Menthol 2.5 mg'),
 }
 
 # Pack sizes the owner confirmed as wrong in the sheet: key -> (sheet value, correct value).
@@ -109,6 +109,13 @@ PACK_FIXES = {
 #              Composition from the 2023 flyer: cloxacillin, not dicloxacillin (owner, 2026-12-23)
 #   VECOF      phenylephrine 5 mg, from the 2023 flyer (owner chose flyer values, 2026-12-23)
 #   HEYDAYTAB  composition from the 2023 flyer (owner chose flyer values, 2026-12-23)
+#   FLYER-ALL  Owner chose the 2023 flyer over the sheet for every product on it
+#              (2026-12-23), except Bang Z, where the owner confirmed 100 mg alpha
+#              lipoic acid (flyer: 10 mg) and the sheet's zinc 4 mg is kept.
+#              Spelling corrected; units and amounts as printed. Readings to confirm:
+#              Heyday Sugar Free = flyer "Heyday syrup 250 ml"; Gut 2+ "150ms" read as
+#              million spores; Prored "K" read as vitamin K, "Co" as copper, "Ma" as
+#              manganese; "EPE" read as EPA; Heyday Gold is a 10-tablet bottle.
 #   EMPOWERENGDRINK  composition and per-serving values from the pack label (photo, 2026-12-23)
 
 QUERIES = {
