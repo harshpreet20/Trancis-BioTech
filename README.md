@@ -107,7 +107,7 @@ A storyboard rail (desktop) and a floating chapter chip (all sizes) show which s
 1. **Sheet queries.** Resolved on 2026-12-23 and applied in `tools/sheet_to_catalogue.py`; the sheet itself still holds the old values, so correct it too:
    - Zesty: methylcobalamin 1500 mcg (owner; matches the flyer).
    - Bang Z: alpha lipoic acid 100 mg (owner).
-   - Cisclox-LB: still sold; "NA" in the sheet is a stray note (owner).
+   - Cisclox-LB: still sold; "NA" in the sheet is a stray note. Composition from the 2023 flyer: amoxycillin 250 mg + cloxacillin 250 mg + lactic acid bacillus 60 million spores (owner).
    - Heyday Gold: pack 1 x 10 (owner).
    - Vecof: phenylephrine 5 mg, from the 2023 flyer (owner chose the flyer).
    - Heyday tablet: composition from the 2023 flyer (owner chose the flyer).
@@ -118,7 +118,6 @@ A storyboard rail (desktop) and a floating chapter chip (all sizes) show which s
    - Empower Energy Drink: the sheet says 105 g; the label's "Mix 100 gm in 750 ml" suggests 100 g.
 
    The flyer also disagrees with the sheet on products nobody has queried yet; the site follows the sheet for these:
-   - Cisclox-LB: cloxacillin on the flyer, dicloxacillin in the sheet; the flyer adds lactic acid bacillus 60 million spores.
    - Bang Z: alpha lipoic acid 10 mg on the flyer (owner confirmed 100 mg).
    - Ferocis XT, Heyday Gold, Heyday Forte, Heyday syrup, Heyday Junior, Gut 2+, Cycloaid, Transzyme, Prored, Excof: the flyer lists different or fuller compositions.
    - Monte Trio and Heyday Recharge are on the flyer but not in the sheet.

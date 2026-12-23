@@ -186,7 +186,7 @@ window.TRANCIS_CATALOGUE = [
   "name": "Cisclox-LB",
   "group": "capsule",
   "form": "Capsule",
-  "comp": "Amoxycillin trihydrate 250 mg + Dicloxacillin sodium 250 mg",
+  "comp": "Amoxycillin 250 mg + Cloxacillin 250 mg + Lactic acid bacillus 60 million spores",
   "pack": "10 x 10",
   "mrp": 131.25,
   "area": "Anti-infectives"

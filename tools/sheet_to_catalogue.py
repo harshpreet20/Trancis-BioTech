@@ -69,7 +69,7 @@ PRODUCTS = {
     'OFCISOZ': ('8dbb78a9', 'Ofcis OZ', None, 'Anti-infectives', 'Ofloxacin 200 mg + Ornidazole 500 mg'),
     'FEROCISXT': ('32e4c1ea', 'Ferocis XT', None, 'Nutrition', 'Ferrous ascorbate 100 mg + Folic acid 5 mg + Adenosylcobalamin 200 mcg + Zinc 7.5 mg'),
     'BANGZ': ('4e0493b7', 'Bang Z', None, 'Nutrition', 'Methylcobalamin 1500 mcg + Alpha lipoic acid 100 mg + Vitamin B1 10 mg + Vitamin B6 3 mg + Folic acid 1.5 mg + Zinc 4 mg'),
-    'CISCLOX-LB': ('e81398d8', 'Cisclox-LB', None, 'Anti-infectives', 'Amoxycillin trihydrate 250 mg + Dicloxacillin sodium 250 mg'),
+    'CISCLOX-LB': ('e81398d8', 'Cisclox-LB', None, 'Anti-infectives', 'Amoxycillin 250 mg + Cloxacillin 250 mg + Lactic acid bacillus 60 million spores'),
     'HEYDAYTAB': ('e670d265', 'Heyday', 'Tablet', 'Nutrition', 'Lycopene 5000 mcg + Ginseng 45 mg + Hyaluronic acid 5 mg + Biotin 25 mcg + Boswellia 250 mg + Lutein 250 mcg + Multivitamins and multiminerals'),
     'HEYDAYFORTETAB': ('f7a1841b', 'Heyday Forte', 'Tablet', 'Nutrition', 'Coenzyme Q10 100 mg + Lycopene (natural extract) + Omega-3 fatty acids + Essential vitamins, minerals and amino acids'),
     'GUT2+': ('0c830649', 'Gut 2+', None, 'Gastro care', 'Prebiotic and probiotic'),
@@ -105,7 +105,8 @@ PACK_FIXES = {
 # Sources for corrections made in PRODUCTS (sheet cell left as it is):
 #   ZESTY      1500 mcg: confirmed by the owner (matches the 2023 flyer), 2026-12-23
 #   BANGZ      alpha lipoic acid 100 mg: confirmed by the owner, 2026-12-23
-#   CISCLOX-LB "NA" in the sheet is a stray note; product still sold (owner, 2026-12-23)
+#   CISCLOX-LB "NA" in the sheet is a stray note; product still sold (owner, 2026-12-23).
+#              Composition from the 2023 flyer: cloxacillin, not dicloxacillin (owner, 2026-12-23)
 #   VECOF      phenylephrine 5 mg, from the 2023 flyer (owner chose flyer values, 2026-12-23)
 #   HEYDAYTAB  composition from the 2023 flyer (owner chose flyer values, 2026-12-23)
 #   EMPOWERENGDRINK  composition and per-serving values from the pack label (photo, 2026-12-23)
